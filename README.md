@@ -1,8 +1,8 @@
-# kewl-ai
+# kewl.ai
 
-Marketing site for kewl-ai, plain-language AI consulting for small businesses and individuals.
+Marketing site for kewl.ai, an AI advisory practice for owners, executives, and individuals.
 
-The site is a static Astro app. Every “get in touch” link opens an email to glenna@kewl-ai.com. There is no form and no database.
+The site is a static Astro app. Every consultation link opens an email to glenna@kewl-ai.com. There is no form and no database.
 
 ## Develop
 

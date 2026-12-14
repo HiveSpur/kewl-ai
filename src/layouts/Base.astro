@@ -20,7 +20,7 @@ const {
 
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL("/og.png", Astro.site);
-const ogAlt = "kewl-ai. You don't have to become an AI person.";
+const ogAlt = "kewl.ai. AI advisory for owners and executives.";
 ---
 
 <!doctype html>
@@ -28,7 +28,7 @@ const ogAlt = "kewl-ai. You don't have to become an AI person.";
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta id="theme-color" name="theme-color" content="#f3eee4" />
+    <meta id="theme-color" name="theme-color" content="#f4f1ea" />
     <script is:inline>
       (function () {
         var key = "kewl-theme";
@@ -42,7 +42,7 @@ const ogAlt = "kewl-ai. You don't have to become an AI person.";
         root.setAttribute("data-theme", theme);
         root.style.colorScheme = theme;
         var meta = document.getElementById("theme-color");
-        if (meta) meta.setAttribute("content", theme === "dark" ? "#12100e" : "#f3eee4");
+        if (meta) meta.setAttribute("content", theme === "dark" ? "#0b0e13" : "#f4f1ea");
       })();
     </script>
     <title>{title}</title>
@@ -50,7 +50,7 @@ const ogAlt = "kewl-ai. You don't have to become an AI person.";
     <meta name="robots" content={noindex ? "noindex" : "index, follow"} />
     <link rel="canonical" href={canonical.href} />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="kewl-ai" />
+    <meta property="og:site_name" content="kewl.ai" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -68,9 +68,9 @@ const ogAlt = "kewl-ai. You don't have to become an AI person.";
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <link rel="preload" href="/fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/fraunces-600-italic.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/figtree-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/newsreader-500.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/instrument-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/instrument-600.woff2" as="font" type="font/woff2" crossorigin />
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   </head>
   <body>

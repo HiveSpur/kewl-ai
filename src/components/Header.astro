@@ -4,10 +4,10 @@ import { mailto, nav } from "../data/site";
 ---
 
 <header class="site-header" id="top">
-  <div class="wrap flex items-center gap-2 py-2.5 md:gap-3">
+  <div class="wrap flex items-center gap-3 py-3">
     <a class="logo" href="/">
       <Mark />
-      <span>kewl<span class="logo-ai">-ai</span></span>
+      <span class="wordmark">kewl<span class="wordmark-dot">.</span>ai</span>
     </a>
 
     <nav class="desktop-nav" aria-label="Primary">
@@ -23,7 +23,7 @@ import { mailto, nav } from "../data/site";
         <button type="button" data-theme-choice="light" aria-pressed="false">Light</button>
         <button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button>
       </div>
-      <a class="btn btn-primary header-cta" href={mailto}>Book a call</a>
+      <a class="btn btn-primary header-cta" href={mailto}>Consultation</a>
       <button
         class="menu-button"
         type="button"
@@ -36,13 +36,13 @@ import { mailto, nav } from "../data/site";
     </div>
   </div>
 
-  <nav id="site-menu" class="nav-panel" data-menu-panel aria-label="Mobile">
+  <nav id="site-menu" class="nav-panel" data-menu-panel aria-label="Menu">
     {
       nav.map((item) => (
         <a href={item.href}>{item.label}</a>
       ))
     }
-    <a class="btn btn-primary mt-3" href={mailto}>Book a free intro call</a>
+    <a class="btn btn-primary mt-3" href={mailto}>Request a consultation</a>
   </nav>
 </header>
 

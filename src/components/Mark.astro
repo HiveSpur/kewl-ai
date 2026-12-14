@@ -3,12 +3,11 @@ interface Props {
   class?: string;
 }
 
-const { class: className = "h-8 w-8" } = Astro.props;
+const { class: className = "mark" } = Astro.props;
 ---
 
 <svg class={className} viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-  <rect width="32" height="32" rx="8" fill="var(--mark-bg)"></rect>
-  <path d="M11.2 8.2v15.6" fill="none" stroke="var(--mark-stem)" stroke-width="2.5" stroke-linecap="round"></path>
-  <path d="M11.2 16.1 21.2 8.6" fill="none" stroke="var(--mark-stem)" stroke-width="2.5" stroke-linecap="round"></path>
-  <path d="M11.2 16.1 21.4 23.8" fill="none" stroke="var(--mark-arm)" stroke-width="2.5" stroke-linecap="round"></path>
+  <path d="M8.2 4.2v23.6" fill="none" stroke="currentColor" stroke-width="3.15" stroke-linecap="square"></path>
+  <path d="M9.6 15.15 23.4 5.4" fill="none" stroke="currentColor" stroke-width="3.15" stroke-linecap="square"></path>
+  <path d="M9.6 16.85 24.1 27.2" fill="none" stroke="var(--c-brass)" stroke-width="3.15" stroke-linecap="square"></path>
 </svg>

@@ -17,198 +17,177 @@ const money = (n: number) =>
     maximumFractionDigits: 0,
   }).format(n);
 
-const help = [
+const practice = [
   {
+    id: "strategy",
     n: "01",
-    title: "Email and admin",
-    body: "Draft replies in your voice, sort what needs you from what does not, and turn notes into a short list of what to do next.",
+    title: "Strategy and readiness",
+    body: "A written view of where AI will change the operation, and where it should not. Priorities are ranked, and the first decision is named.",
   },
   {
+    id: "automation",
     n: "02",
-    title: "Customer questions",
-    body: "Answer the questions you hear every week, in your words, and pass along the ones that need a person.",
+    title: "Workflow automation",
+    body: "Repeated work is identified and redesigned so it no longer depends on manual effort. The process is documented and owned by the people who run it.",
   },
   {
+    id: "tools",
     n: "03",
-    title: "Content",
-    body: "First drafts of a page, a post, or a note to customers. You edit. Nothing publishes itself.",
+    title: "Tool selection and implementation",
+    body: "Systems are chosen for fit, cost, and the way the organization already works, then configured so they can be used without a specialist in the room.",
   },
   {
+    id: "adoption",
     n: "04",
-    title: "Reports",
-    body: "The spreadsheet you already keep, turned into a short summary you can actually read.",
+    title: "Training and adoption",
+    body: "The people who will use the tools are prepared. Standards cover what to trust, what to verify, and what must never be entered into a system.",
   },
   {
+    id: "governance",
     n: "05",
-    title: "Choosing tools",
-    body: "A short list that fits your budget and the way you work. Not a tour of everything new this month.",
+    title: "Responsible use and governance",
+    body: "Rules for client information, vendor claims, and the line between assistance and a decision that remains with a person.",
   },
-  {
-    n: "06",
-    title: "Training your team",
-    body: "A plain session: what to type, what to check, and what not to paste into a tool.",
-  },
-];
-
-const terms = [
-  ["A model", "The program that writes and answers."],
-  ["A prompt", "The instruction you type. Clearer instructions, better results."],
-  ["Automation", "A repeated task that runs without you clicking through every step."],
-  ["A chatbot", "A helper that answers common questions, in your inbox or on your site."],
 ];
 
 const steps = [
   {
-    n: "1",
-    title: "Talk",
-    body: "A free 30-minute call. You describe how the week actually goes. We say honestly whether AI belongs in it.",
+    n: "01",
+    title: "Discover",
+    body: "A complimentary 30-minute consultation, followed by a structured review of the work, the current tools, and the constraints.",
   },
   {
-    n: "2",
-    title: "Choose one thing",
-    body: "A small plan: the task, what you will be able to do afterward, what it costs, and what we will leave alone.",
+    n: "02",
+    title: "Design",
+    body: "A defined recommendation: the opportunity, the approach, the cost, and what will be left unchanged.",
   },
   {
-    n: "3",
-    title: "Do it together",
-    body: "We set it up with you. You leave with written steps your team can follow, not a slide deck.",
+    n: "03",
+    title: "Deploy",
+    body: "Implementation with the people who will operate it, documented so the work continues without an advisor present.",
+  },
+  {
+    n: "04",
+    title: "Enable",
+    body: "Training, operating rules, and a short period of support so the change holds after the engagement ends.",
   },
 ];
 
 const faqs = [
   {
-    q: "How much does this cost?",
-    a: `The working rate is ${money(hourlyRate)} an hour. The intro call is free. A first piece of work can be ${blockHours} hours at that same rate, ${money(blockPrice)}, for one task. If you need more than that, you get a price before any paid work starts.`,
+    q: "What does an engagement cost?",
+    a: `Advisory is offered from ${money(hourlyRate)} an hour. The opening consultation is complimentary and lasts 30 minutes. An initial engagement is ${money(blockPrice)}, ${blockHours} hours at the advisory rate, applied to one decision. Further work is priced before it begins.`,
   },
   {
-    q: "Is my information safe?",
-    a: "Before any tool is used, we agree on what should never be pasted into one: passwords, customer lists, and private health or financial details. We pick tools with clear privacy settings. You do not have to hand over your files to get useful advice.",
+    q: "How is client information handled?",
+    a: "Before any tool is used, we agree what may be placed in it. Credentials, customer lists, and sensitive personal, health, or financial records are excluded unless the tool's terms and your obligations clearly permit it. A recommendation does not require kewl.ai to retain your files.",
   },
   {
-    q: "Do I need to be technical?",
-    a: "No. If you can write an email, you can do this with us. We handle the setup, and we leave you with steps written in ordinary language.",
+    q: "Does our team need to be technical?",
+    a: "No. Owners and operators are the usual counterparts. Where a technical lead should be in the room, that is stated at the start.",
   },
   {
-    q: "How soon is it useful?",
-    a: "A single task, like reply drafts or a short Monday summary, is what we aim to have ready in the week after the first working session. Wider changes take longer. We will tell you which one you are looking at before you pay.",
+    q: "What does the first engagement produce?",
+    a: "A written recommendation on one decision: where AI is warranted, which approach to take, and what it will require of the organization. Broader work is a separate scope, agreed before it starts.",
   },
   {
-    q: "What if AI is the wrong tool?",
-    a: "Then we say so. Some jobs want a simpler checklist, a better form, or a person. The intro call is where that gets decided. You will not be talked into a project.",
+    q: "What if AI is the wrong investment?",
+    a: "Then that is the advice. Some operations need a process change, a different hire, or no new tool. The consultation exists to reach that conclusion before budget is committed.",
   },
   {
-    q: "Will you build me an app?",
-    a: "We set up tools that already exist and show you how to run them. We are not a software studio. If your problem needs a custom app, we will tell you on the call.",
+    q: "Do you build custom software?",
+    a: "No. We select, configure, and embed tools that already exist, and we set the rules for their use. A custom product is a different kind of engagement, and we will say so.",
   },
 ];
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
-  name: "kewl-ai",
+  name: "kewl.ai",
   url: Astro.site?.href,
   email,
   description,
-  priceRange: `${money(hourlyRate)} per hour`,
+  priceRange: `From ${money(hourlyRate)} per hour`,
   currenciesAccepted: "USD",
   makesOffer: [
     {
       "@type": "Offer",
-      name: "Intro call",
+      name: "Complimentary consultation",
       price: "0",
       priceCurrency: "USD",
-      description: "Free 30-minute intro call",
+      description: "30-minute consultation",
     },
     {
       "@type": "Offer",
-      name: "Hourly consulting",
+      name: "Advisory",
       price: String(hourlyRate),
       priceCurrency: "USD",
-      description: "Hands-on AI consulting, billed per hour",
+      description: "Advisory, billed per hour",
     },
     {
       "@type": "Offer",
-      name: "First block of work",
+      name: "Initial engagement",
       price: String(blockPrice),
       priceCurrency: "USD",
-      description: `${blockHours} hours on one task, at the hourly rate`,
+      description: `${blockHours} hours of advisory applied to one decision`,
     },
   ],
 };
 ---
 
 <Base title={title} description={description} jsonLd={jsonLd}>
-  <section class="wrap grid items-end gap-12 py-14 md:py-20 lg:grid-cols-[1.15fr_0.85fr] lg:py-24">
+  <section class="wrap hero-grid">
     <div>
-      <p class="kicker rise">Plain-language AI consulting</p>
-      <h1 class="rise delay-1 m-0 max-w-[10em] text-[2.55rem] leading-[1.05] sm:text-6xl lg:text-[4.4rem]">
-        You don't have to become an <em class="mark">AI person</em>.
+      <p class="eyebrow rise">AI advisory</p>
+      <h1 class="rise rise-late m-0 max-w-[16ch] text-[2.7rem] sm:text-6xl lg:text-[4.35rem]">
+        Where AI belongs in the business, and where it does not.
       </h1>
-      <p class="rise delay-2 mt-6 max-w-xl text-lg text-muted">
-        kewl-ai helps small businesses and individuals use AI for the ordinary work that eats the day: email, admin, customer questions, content, and the numbers you already keep. Normal words. One useful next step.
+      <p class="mt-6 max-w-xl text-lg text-muted">
+        kewl.ai advises owners and executives of small businesses, and individuals, on what to adopt, what to leave alone, and how to put the right tools to work. The counsel is direct. The work is practical.
       </p>
-      <div class="rise delay-2 mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-        <a class="btn btn-primary" href={mailto}>Book a free intro call</a>
-        <a class="btn btn-secondary" href="#help">See what we actually do</a>
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+        <a class="btn btn-primary" href={mailto}>Request a consultation</a>
+        <a class="btn btn-secondary" href="#engagement">View the engagement</a>
       </div>
-      <p class="mt-5 text-sm text-muted">
-        Free 30-minute intro. Then {money(hourlyRate)} an hour.
-        <a class="font-semibold text-ink" href={mailto}>{email}</a>
+      <p class="mt-6 text-sm text-muted">
+        Advisory from {money(hourlyRate)} an hour. Fees are confirmed before paid work.
+        <a href={mailto}>{email}</a>
       </p>
     </div>
 
-    <aside class="note rise delay-2 p-6 sm:p-8" aria-label="A plain-language example">
-      <p class="kicker">You might be thinking</p>
-      <p class="m-0 font-display text-3xl leading-tight italic">“I should probably be using AI.”</p>
-      <p class="mb-1 mt-6 text-sm font-semibold uppercase tracking-[0.12em] text-olive">What that usually means</p>
-      <p class="m-0 text-muted">A few hours a week go to email, notes, and the same customer questions.</p>
-      <p class="mb-1 mt-5 text-sm font-semibold uppercase tracking-[0.12em] text-olive">A useful first step</p>
-      <p class="m-0 text-muted">Pick one of those hours. Make it take minutes. Learn how to check the work.</p>
+    <aside aria-label="Areas of advisory">
+      <p class="eyebrow">The practice</p>
+      <ol class="index-list">
+        {
+          practice.map((item) => (
+            <li>
+              <a href={`#${item.id}`}>
+                <span class="index-num">{item.n}</span>
+                <span class="index-label">{item.title}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
     </aside>
   </section>
 
-  <section id="start" class="scroll-mt-24 border-t border-line py-16 md:py-24">
-    <div class="wrap grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
-      <div>
-        <p class="kicker">01 — The short version</p>
-        <h2 class="m-0 text-4xl leading-tight md:text-5xl">AI, without the vocabulary test</h2>
-        <p class="mt-5 max-w-prose text-lg text-muted">
-          Artificial intelligence, AI for short, is a tool that drafts, sorts, and answers from the instructions you give it. It is fast. It is not in charge. You still decide what is true, what sounds like you, and what gets sent.
-        </p>
-      </div>
-      <dl class="m-0 grid gap-px overflow-hidden rounded-2xl border border-line bg-line">
-        {
-          terms.map(([term, meaning]) => (
-            <div class="grid gap-1 bg-raised px-5 py-4 sm:grid-cols-[9rem_1fr] sm:items-baseline sm:gap-6">
-              <dt class="font-display text-xl">{term}</dt>
-              <dd class="m-0 text-muted">{meaning}</dd>
-            </div>
-          ))
-        }
-      </dl>
-    </div>
-  </section>
-
-  <section id="help" class="scroll-mt-24 bg-olive-soft py-16 md:py-24">
+  <section id="practice" class="section scroll-mt-24">
     <div class="wrap">
-      <p class="kicker">02 — The work</p>
-      <div class="mb-10 max-w-2xl">
-        <h2 class="m-0 text-4xl leading-tight md:text-5xl">What this looks like on a Tuesday</h2>
+      <div class="section-head">
+        <hr class="rule" />
+        <h2 class="m-0 text-4xl md:text-5xl">The advisory</h2>
         <p class="mt-4 text-lg text-muted">
-          These are the jobs worth starting with. We pick one. If it is not worth doing, we say that too.
+          Engagements are scoped to a decision. They expand only when the first result justifies it.
         </p>
       </div>
-      <ol class="help-list">
+      <ol class="practice">
         {
-          help.map((item) => (
-            <li>
-              <h3 class="m-0 text-2xl">
-                <span class="help-num" aria-hidden="true">
-                  {item.n}
-                </span>
-                {item.title}
-              </h3>
-              <p class="mb-0 mt-2 max-w-prose text-muted">{item.body}</p>
+          practice.map((item) => (
+            <li id={item.id} class="scroll-mt-24">
+              <span class="index-num">{item.n}</span>
+              <h3>{item.title}</h3>
+              <p>{item.body}</p>
             </li>
           ))
         }
@@ -216,19 +195,22 @@ const jsonLd = {
     </div>
   </section>
 
-  <section id="process" class="scroll-mt-24 py-16 md:py-24">
+  <section id="engagement" class="section scroll-mt-24">
     <div class="wrap">
-      <p class="kicker">03 — How it works</p>
-      <h2 class="m-0 max-w-2xl text-4xl leading-tight md:text-5xl">Three steps. Then you have something you can use.</h2>
-      <ol class="steps mt-10">
+      <div class="section-head">
+        <hr class="rule" />
+        <h2 class="m-0 text-4xl md:text-5xl">How an engagement proceeds</h2>
+        <p class="mt-4 text-lg text-muted">
+          Four stages. Each one ends with something the organization can use, or a decision to stop.
+        </p>
+      </div>
+      <ol class="steps">
         {
           steps.map((step) => (
             <li>
-              <div class="step-num" aria-hidden="true">
-                {step.n}
-              </div>
+              <span class="step-num">{step.n}</span>
               <h3 class="m-0 text-2xl">{step.title}</h3>
-              <p class="mb-0 mt-2 text-muted">{step.body}</p>
+              <p class="mt-3 text-muted">{step.body}</p>
             </li>
           ))
         }
@@ -236,77 +218,87 @@ const jsonLd = {
     </div>
   </section>
 
-  <section id="who" class="scroll-mt-24 border-t border-line py-16 md:py-24">
+  <section id="clients" class="section scroll-mt-24">
     <div class="wrap">
-      <p class="kicker">04 — Who it’s for</p>
-      <h2 class="m-0 max-w-2xl text-4xl leading-tight md:text-5xl">For a business, or for one person with a long list</h2>
-      <div class="who-grid mt-10">
-        <article class="who-card">
-          <h3 class="m-0 font-display text-3xl">A small business</h3>
-          <p class="mb-0 mt-3 text-muted">
-            You run a shop, a practice, a studio, or a small office. You have heard you should “get into AI,” and you would rather have the hours back than start a project. You want it explained the way you would explain it to someone who runs the place.
+      <div class="section-head">
+        <hr class="rule" />
+        <h2 class="m-0 max-w-[18ch] text-4xl md:text-5xl">Who the work is for</h2>
+      </div>
+      <div class="who">
+        <article>
+          <h3 class="m-0 text-3xl">Owners and executive teams</h3>
+          <p class="mt-4 text-muted">
+            You are accountable for a business and need a senior view before budget, headcount, or a vendor contract is committed. The engagement is scoped to a decision.
           </p>
         </article>
-        <article class="who-card alt">
-          <h3 class="m-0 font-display text-3xl">An individual</h3>
-          <p class="mb-0 mt-3 text-muted">
-            You work on your own, or you simply want to use these tools without feeling lost. You would rather sit with a person once than watch a pile of videos and hope something sticks.
+        <article>
+          <h3 class="m-0 text-3xl">Individuals and independent practices</h3>
+          <p class="mt-4 text-muted">
+            You operate alone or in a small practice and expect the same standard of advice, applied to your own work. The scope is sized to that reality.
           </p>
         </article>
       </div>
-      <p class="mt-6 max-w-3xl text-muted">
-        If you need a custom product or a long enterprise program, we will say so on the call. kewl-ai is practical help with tools that already exist.
+      <p class="mt-10 max-w-3xl text-muted">
+        kewl.ai does not build custom software. Where a problem requires a product studio, that is stated in the consultation.
       </p>
     </div>
   </section>
 
-  <section id="pricing" class="scroll-mt-24 bg-soft py-16 md:py-24">
+  <section id="fees" class="section scroll-mt-24">
     <div class="wrap">
-      <p class="kicker">05 — Pricing</p>
-      <h2 class="m-0 max-w-2xl text-4xl leading-tight md:text-5xl">A clear rate, before you book</h2>
-      <p class="mt-4 max-w-2xl text-lg text-muted">
-        Starting rates, in US dollars. We confirm the price with you on the intro call, before any paid work.
-      </p>
-      <div class="price-grid mt-10">
-        <article class="price">
-          <p class="price-kicker m-0 text-sm font-semibold uppercase tracking-[0.12em] text-olive">Intro call</p>
-          <h3 class="m-0 text-2xl">Talk it through</h3>
-          <p class="price-figure m-0">Free</p>
-          <p class="price-copy m-0 text-muted">30 minutes. Tell us about your week. We will tell you whether AI belongs in it, and where it would help first.</p>
+      <div class="section-head">
+        <hr class="rule" />
+        <h2 class="m-0 text-4xl md:text-5xl">Fees</h2>
+        <p class="mt-4 text-lg text-muted">
+          Advisory from {money(hourlyRate)} an hour. Figures are in US dollars and are confirmed before any paid work.
+        </p>
+      </div>
+      <div class="fees">
+        <article class="fee">
+          <div>
+            <h3 class="m-0 text-2xl">Complimentary consultation</h3>
+            <p class="mt-2 max-w-xl text-muted">
+              Thirty minutes. We determine whether an engagement is warranted, and what the first decision should be.
+            </p>
+          </div>
+          <p class="fee-price">No fee</p>
         </article>
-        <article class="price price-featured">
-          <p class="price-kicker m-0 text-sm font-semibold uppercase tracking-[0.12em]">Working rate</p>
-          <h3 class="m-0 text-2xl">Hourly help</h3>
-          <p class="price-figure m-0">
+        <article class="fee fee-lead">
+          <div>
+            <h3 class="m-0 text-2xl">Advisory</h3>
+            <p class="mt-2 max-w-xl text-muted">
+              Strategy, implementation, training, and a direct review of a proposal a vendor has put in front of you.
+            </p>
+          </div>
+          <p class="fee-price">
             {money(hourlyRate)}
-            <span class="block pt-2 font-sans text-base font-medium tracking-normal">per hour</span>
-          </p>
-          <p class="price-copy m-0">
-            Hands-on help: setting up a tool, writing the steps, teaching your team, or a straight answer about a product someone is selling you.
+            <span>per hour</span>
           </p>
         </article>
-        <article class="price">
-          <p class="price-kicker m-0 text-sm font-semibold uppercase tracking-[0.12em] text-olive">A first block</p>
-          <h3 class="m-0 text-2xl">One task</h3>
-          <p class="price-figure m-0 text-[clamp(2.6rem,5vw,3.6rem)]">
+        <article class="fee">
+          <div>
+            <h3 class="m-0 text-2xl">Initial engagement</h3>
+            <p class="mt-2 max-w-xl text-muted">
+              {blockHours} hours at the advisory rate, applied to one decision: a readiness view, a tool selection, or a single workflow. Further work is quoted before it starts.
+            </p>
+          </div>
+          <p class="fee-price">
             {money(blockPrice)}
-          </p>
-          <p class="price-copy m-0 text-muted">
-            {blockHours} hours at the same {money(hourlyRate)} rate. One task, written steps, and time to walk you through it. Anything larger is quoted before it starts.
+            <span>{blockHours} hours</span>
           </p>
         </article>
       </div>
       <div class="mt-8">
-        <a class="btn btn-primary" href={mailto}>Book a free intro call</a>
+        <a class="btn btn-primary" href={mailto}>Request a consultation</a>
       </div>
     </div>
   </section>
 
-  <section id="faq" class="scroll-mt-24 py-16 md:py-24">
-    <div class="wrap grid gap-8 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16">
+  <section id="questions" class="section scroll-mt-24">
+    <div class="wrap grid gap-10 lg:grid-cols-[0.75fr_1.25fr] lg:gap-16">
       <div>
-        <p class="kicker">06 — Questions</p>
-        <h2 class="m-0 text-4xl leading-tight md:text-5xl">For people who are new to this</h2>
+        <hr class="rule" />
+        <h2 class="m-0 text-4xl md:text-5xl">Questions from owners</h2>
       </div>
       <div class="faq">
         {
@@ -323,13 +315,13 @@ const jsonLd = {
 
   <section id="contact" class="band scroll-mt-24">
     <div class="wrap py-16 md:py-24">
-      <p class="kicker">07 — The call</p>
-      <h2 class="m-0 max-w-3xl text-4xl leading-tight md:text-6xl">Bring the week you actually have.</h2>
+      <hr class="rule" />
+      <h2 class="m-0 max-w-[16ch] text-4xl md:text-6xl">Begin with the decision in front of you.</h2>
       <p class="mt-5 max-w-xl text-lg">
-        Tell us what eats your time. A free 30-minute call is enough to find out whether AI should be part of the fix.
+        A 30-minute consultation is enough to determine whether an engagement is the right next step.
       </p>
       <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-        <a class="btn btn-primary" href={mailto}>Book a free intro call</a>
+        <a class="btn btn-primary" href={mailto}>Request a consultation</a>
         <a class="btn btn-secondary" href={mailto}>{email}</a>
       </div>
     </div>

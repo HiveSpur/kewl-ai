@@ -13,7 +13,7 @@ function applyTheme(theme: Theme, persist: boolean) {
 
   const meta = document.getElementById("theme-color");
   if (meta) {
-    meta.setAttribute("content", theme === "dark" ? "#12100e" : "#f3eee4");
+    meta.setAttribute("content", theme === "dark" ? "#0b0e13" : "#f4f1ea");
   }
 
   document.querySelectorAll<HTMLButtonElement>("[data-theme-choice]").forEach((btn) => {

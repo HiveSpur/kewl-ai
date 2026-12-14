@@ -3,13 +3,13 @@ import Base from "../layouts/Base.astro";
 import { email, mailto } from "../data/site";
 ---
 
-<Base title="Page not found — kewl-ai" description="That page is not on the kewl-ai site." noindex>
-  <section class="wrap py-20 md:py-28">
-    <p class="kicker">Missing page</p>
-    <h1 class="m-0 max-w-[14ch] text-5xl leading-tight md:text-6xl">This page is not here.</h1>
-    <p class="mt-5 max-w-xl text-lg text-muted">The rest of the site is. You can go back, or write to Glenna.</p>
+<Base title="Page not available — kewl.ai" description="That page is not part of the kewl.ai site." noindex>
+  <section class="wrap py-24 md:py-32">
+    <hr class="rule" />
+    <h1 class="m-0 max-w-[12ch] text-5xl md:text-6xl">This page is not available.</h1>
+    <p class="mt-5 max-w-xl text-lg text-muted">Return to the practice, or write to Glenna.</p>
     <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-      <a class="btn btn-primary" href="/">Back to kewl-ai</a>
+      <a class="btn btn-primary" href="/">Return to kewl.ai</a>
       <a class="btn btn-secondary" href={mailto}>{email}</a>
     </div>
   </section>

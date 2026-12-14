@@ -4,26 +4,19 @@
     <meta charset="utf-8" />
     <style>
       @font-face {
-        font-family: Fraunces;
-        font-weight: 600;
-        font-style: normal;
-        src: url("../public/fonts/fraunces-600.woff2") format("woff2");
+        font-family: Newsreader;
+        font-weight: 500;
+        src: url("../public/fonts/newsreader-500.woff2") format("woff2");
       }
       @font-face {
-        font-family: Fraunces;
-        font-weight: 600;
-        font-style: italic;
-        src: url("../public/fonts/fraunces-600-italic.woff2") format("woff2");
+        font-family: "Instrument Sans";
+        font-weight: 500;
+        src: url("../public/fonts/instrument-500.woff2") format("woff2");
       }
       @font-face {
-        font-family: Figtree;
-        font-weight: 400;
-        src: url("../public/fonts/figtree-400.woff2") format("woff2");
-      }
-      @font-face {
-        font-family: Figtree;
+        font-family: "Instrument Sans";
         font-weight: 600;
-        src: url("../public/fonts/figtree-600.woff2") format("woff2");
+        src: url("../public/fonts/instrument-600.woff2") format("woff2");
       }
       html,
       body {
@@ -31,100 +24,104 @@
         width: 1200px;
         height: 630px;
         overflow: hidden;
-        background: #f3eee4;
-        color: #1c1712;
+        background: #f4f1ea;
+        color: #10151c;
       }
       body {
         display: flex;
-        font-family: Figtree, sans-serif;
+        font-family: "Instrument Sans", sans-serif;
       }
       .main {
         flex: 1;
-        padding: 68px 72px;
         display: flex;
         flex-direction: column;
+        padding: 64px 72px;
       }
       .brand {
         display: flex;
         align-items: center;
         gap: 14px;
-        font-family: Fraunces, serif;
-        font-size: 34px;
-        font-weight: 600;
+        font-size: 28px;
+        font-weight: 500;
         letter-spacing: -0.03em;
       }
       .brand span {
-        color: #a33c1d;
+        color: #6a5224;
       }
       h1 {
-        margin: 36px 0 0;
-        max-width: 740px;
-        font-family: Fraunces, serif;
-        font-size: 78px;
-        font-weight: 600;
-        line-height: 0.98;
-        letter-spacing: -0.035em;
+        margin: 48px 0 0;
+        max-width: 760px;
+        font-family: Newsreader, serif;
+        font-size: 68px;
+        font-weight: 500;
+        line-height: 1.02;
+        letter-spacing: -0.025em;
       }
-      em {
-        font-style: italic;
-        background-image: linear-gradient(transparent 58%, #f3d48a 58% 90%, transparent 90%);
-      }
-      p {
-        margin: 28px 0 0;
-        max-width: 620px;
-        font-size: 28px;
-        line-height: 1.35;
-        color: #534c44;
+      .rule {
+        width: 56px;
+        height: 1px;
+        margin-top: auto;
+        background: #6a5224;
       }
       .foot {
-        margin-top: auto;
-        font-size: 22px;
+        margin-top: 22px;
+        font-size: 18px;
         font-weight: 600;
-        letter-spacing: 0.08em;
+        letter-spacing: 0.16em;
         text-transform: uppercase;
-        color: #243f32;
+        color: #6a5224;
       }
-      .side {
+      aside {
         width: 300px;
-        background: #243f32;
-        color: #f7f3ea;
-        padding: 56px 36px;
+        background: #10151c;
+        color: #f4f1ea;
+        padding: 64px 40px;
         display: flex;
         flex-direction: column;
         justify-content: flex-end;
         gap: 18px;
       }
-      .side strong {
-        font-family: Fraunces, serif;
-        font-size: 42px;
-        font-weight: 600;
-        line-height: 1;
+      aside p {
+        margin: 0;
+        font-family: Newsreader, serif;
+        font-size: 34px;
+        line-height: 1.15;
       }
-      .side span {
-        font-size: 20px;
-        line-height: 1.4;
-        color: #d5e3d8;
+      aside ol {
+        margin: 8px 0 0;
+        padding: 0;
+        list-style: none;
+        color: #d4cbbf;
+        font-size: 18px;
+      }
+      aside li {
+        padding: 8px 0;
+        border-top: 1px solid #2c3340;
       }
     </style>
   </head>
   <body>
     <div class="main">
       <div class="brand">
-        <svg width="48" height="48" viewBox="0 0 32 32" aria-hidden="true">
-          <rect width="32" height="32" rx="8" fill="#243F32"></rect>
-          <path d="M11.2 8.2v15.6" fill="none" stroke="#F7F3EA" stroke-width="2.5" stroke-linecap="round"></path>
-          <path d="M11.2 16.1 21.2 8.6" fill="none" stroke="#F7F3EA" stroke-width="2.5" stroke-linecap="round"></path>
-          <path d="M11.2 16.1 21.4 23.8" fill="none" stroke="#F0C2B0" stroke-width="2.5" stroke-linecap="round"></path>
+        <svg width="42" height="42" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M8.2 4.2v23.6" fill="none" stroke="#10151C" stroke-width="3.15" stroke-linecap="square"></path>
+          <path d="M9.6 15.15 23.4 5.4" fill="none" stroke="#10151C" stroke-width="3.15" stroke-linecap="square"></path>
+          <path d="M9.6 16.85 24.1 27.2" fill="none" stroke="#6A5224" stroke-width="3.15" stroke-linecap="square"></path>
         </svg>
-        kewl<span>-ai</span>
+        kewl<span>.</span>ai
       </div>
-      <h1>You don't have to become an <em>AI person</em>.</h1>
-      <p>Plain-language help for small businesses and individuals.</p>
-      <div class="foot">Book a free intro call</div>
+      <h1>Where AI belongs in the business, and where it does not.</h1>
+      <div class="rule"></div>
+      <div class="foot">AI advisory</div>
     </div>
-    <aside class="side">
-      <strong>Email, admin, questions, content, reports.</strong>
-      <span>One useful next step. No jargon.</span>
+    <aside>
+      <p>For owners and executives.</p>
+      <ol>
+        <li>Strategy</li>
+        <li>Implementation</li>
+        <li>Adoption</li>
+        <li>Governance</li>
+      </ol>
     </aside>
   </body>
 </html>
