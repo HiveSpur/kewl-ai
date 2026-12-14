@@ -78,7 +78,7 @@ function initMenu() {
     if (!panel.contains(target) && !button.contains(target)) setOpen(false);
   });
 
-  const desktop = window.matchMedia("(min-width: 1040px)");
+  const desktop = window.matchMedia("(min-width: 1180px)");
   desktop.addEventListener("change", () => {
     if (desktop.matches) setOpen(false);
   });

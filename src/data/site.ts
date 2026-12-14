@@ -6,18 +6,21 @@ export const mailto = `mailto:${email}?subject=${encodeURIComponent(mailSubject)
   "Hello Glenna,\n\nI would like to request a consultation.\n\nI am writing for a business, or for myself:\n\nThe decision I need help with:\n",
 )}`;
 
-export const title = "Kewl AI — AI advisory for work and life";
+export const title = "Kewl AI — Custom software and AI";
 
 export const description =
-  "Kewl AI helps businesses and individuals save time and cut overhead with AI automation, from revenue and operations to personal admin. Request a consultation.";
+  "Kewl AI builds custom software and AI systems for businesses and individuals. 37 years of engineering. Request a consultation.";
 
 export const hourlyRate = 175;
 export const blockHours = 4;
 export const blockPrice = hourlyRate * blockHours;
+export const sessionMinutes = 90;
+export const sessionPrice = 199;
 
 export const nav = [
   { href: "/#practice", label: "Services" },
-  { href: "/#engagement", label: "Engagement" },
+  { href: "/#platforms", label: "Platforms" },
+  { href: "/#where", label: "Where" },
   { href: "/#fees", label: "Fees" },
   { href: "/#questions", label: "Questions" },
 ] as const;

@@ -8,6 +8,8 @@ import {
   email,
   hourlyRate,
   mailto,
+  sessionMinutes,
+  sessionPrice,
   title,
 } from "../data/site";
 
@@ -133,7 +135,7 @@ const steps = [
   {
     n: "03",
     title: "Deploy",
-    body: "The automation is put in place with the team, or with you if you work alone, including the links to systems already in use. It is documented so it continues without an advisor present.",
+    body: "The software is built and put in place with the team, or with you if you work alone, including connections to systems already in use. It is documented so it continues without an advisor present.",
   },
   {
     n: "04",
@@ -145,7 +147,7 @@ const steps = [
 const faqs = [
   {
     q: "What does an engagement cost?",
-    a: `Advisory is offered from ${money(hourlyRate)} an hour. The opening consultation is complimentary and lasts 30 minutes. An initial engagement is ${money(blockPrice)}, ${blockHours} hours at the advisory rate, applied to one decision. Further work is priced before it begins.`,
+    a: `Advisory is offered from ${money(hourlyRate)} an hour. The opening consultation is complimentary and lasts 30 minutes. An initial engagement is ${money(blockPrice)}, ${blockHours} hours at the advisory rate, applied to one outcome. A one-on-one session for an individual is ${money(sessionPrice)} for ${sessionMinutes} minutes. Further work is priced before it begins.`,
   },
   {
     q: "How is client information handled?",
@@ -169,7 +171,15 @@ const faqs = [
   },
   {
     q: "Is this only for companies?",
-    a: "No. Businesses and individuals are equal parts of the practice. A personal engagement can cover email, calendar, bills, errands, research, and the tools you use yourself.",
+    a: `No. Businesses and individuals are equal parts of the practice. A one-on-one session is ${money(sessionPrice)} for ${sessionMinutes} minutes: learn the tools, set up helpers for email, calendar, and research, and leave with notes.`,
+  },
+  {
+    q: "Which AI platforms do you work with?",
+    a: "Mainly Claude, including Claude Code, and Grok, including Grok Bot setup. The work covers implementation, setup, agents and MCP integrations, and training. Other platforms are used when they are the right fit.",
+  },
+  {
+    q: "Where do you work?",
+    a: "In Southern Utah and across Utah, on site or locally, for small businesses in healthcare, construction, restaurants, and hotels, including St. George and Washington County. Nationwide work is remote and US-based, chiefly Claude and Grok implementation.",
   },
 ];
 
@@ -202,7 +212,14 @@ const jsonLd = {
       name: "Initial engagement",
       price: String(blockPrice),
       priceCurrency: "USD",
-      description: `${blockHours} hours of advisory applied to one decision`,
+      description: `${blockHours} hours of advisory applied to one outcome`,
+    },
+    {
+      "@type": "Offer",
+      name: "One-on-one AI session",
+      price: String(sessionPrice),
+      priceCurrency: "USD",
+      description: `${sessionMinutes}-minute session for an individual`,
     },
   ],
 };
@@ -212,15 +229,15 @@ const jsonLd = {
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <p class="eyebrow rise">AI advisory</p>
+        <p class="eyebrow rise">Custom software and AI</p>
         <h1 class="rise rise-late m-0 max-w-[14ch] text-[2.7rem] sm:text-6xl lg:text-[4.15rem]">
           Where AI belongs in your work and in your life.
         </h1>
         <p class="mt-6 max-w-xl text-lg text-ink">
-          We leverage various AI platforms to help automate your world, freeing up your time and increasing your productivity.
+          We design and build the software, then leverage Claude, Grok, and other AI platforms to automate your world, freeing up your time and increasing your productivity.
         </p>
         <p class="mt-4 max-w-xl text-muted">
-          The same standard of counsel applies to a business and to a personal life: what to adopt, what to leave alone, and how the right tools should run.
+          The same engineering standard applies to a business and to a personal life. This is custom work, not a packaged automation install.
         </p>
         <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
           <a class="btn btn-primary" href={mailto}>Request a consultation</a>
@@ -243,13 +260,21 @@ const jsonLd = {
     </div>
   </section>
 
+  <section class="trust" aria-label="Experience">
+    <div class="wrap trust-row">
+      <p><strong>37 years</strong> of software development experience</p>
+      <p>Custom systems we design, build, and can stand behind after the engagement.</p>
+      <p>Claude and Grok, implemented for a business or for one person.</p>
+    </div>
+  </section>
+
   <section id="practice" class="section scroll-mt-24">
     <div class="wrap">
       <div class="section-head">
         <hr class="rule" />
         <h2 class="m-0 text-4xl md:text-5xl">Services</h2>
         <p class="mt-4 text-lg text-muted">
-          Sold as outcomes: time returned, overhead reduced, and revenue that is not left waiting. Businesses and individuals are equal parts of the practice.
+          Custom software and AI, sold on the outcome: time returned, lower overhead, and revenue that is not left waiting. Businesses and individuals are equal parts of the practice.
         </p>
       </div>
 
@@ -285,6 +310,18 @@ const jsonLd = {
 
       <div id="individuals" class="audience-block scroll-mt-24">
         <h3 class="audience">For individuals</h3>
+        <article class="session">
+          <div>
+            <h4>One-on-one AI session</h4>
+            <p>
+              {sessionMinutes} minutes for professionals and retirees. Learn the tools, set up helpers for email, calendar, and research, and leave with notes you can use.
+            </p>
+          </div>
+          <p class="fee-price">
+            {money(sessionPrice)}
+            <span>{sessionMinutes} minutes</span>
+          </p>
+        </article>
         <FlowDemo
           compact
           caption="Illustrative example. An inbox is sorted, a bill reminder is set, and a weekly plan is drafted."
@@ -307,6 +344,75 @@ const jsonLd = {
           }
         </ol>
       </div>
+    </div>
+  </section>
+
+  <section id="platforms" class="section scroll-mt-24">
+    <div class="wrap">
+      <div class="section-head">
+        <hr class="rule" />
+        <h2 class="m-0 text-4xl md:text-5xl">Claude and Grok</h2>
+        <p class="mt-4 text-lg text-muted">
+          We work mainly with Claude, including Claude Code, and with Grok, including Grok Bot setup. Other platforms are used when they are the right instrument for the job.
+        </p>
+      </div>
+      <div class="platform-grid">
+        <article>
+          <h3>Implementation</h3>
+          <p class="text-muted">The model is put into the software and the workflow, not left as a chat window on the side.</p>
+        </article>
+        <article>
+          <h3>Setup</h3>
+          <p class="text-muted">Accounts, projects, and Grok Bot are configured so the people who will use them can start without a specialist in the room.</p>
+        </article>
+        <article>
+          <h3>Agents and MCP</h3>
+          <p class="text-muted">Agents and MCP integrations connect Claude or Grok to the files, tools, and systems the work actually depends on.</p>
+        </article>
+        <article>
+          <h3>Training</h3>
+          <p class="text-muted">The team, or the individual, learns what to trust, what to check, and how to keep using the setup after we leave.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="where" class="section scroll-mt-24">
+    <div class="wrap">
+      <div class="section-head">
+        <hr class="rule" />
+        <h2 class="m-0 text-4xl md:text-5xl">Where we work</h2>
+      </div>
+      <div class="who">
+        <article>
+          <h3 class="m-0 text-3xl">Southern Utah and Utah</h3>
+          <p class="mt-4 text-muted">
+            On-site or local help for small businesses in healthcare, construction, restaurants, and hotels. St. George and Washington County are home ground. The rest of Utah is the same practice, close enough to sit with the team.
+          </p>
+        </article>
+        <article>
+          <h3 class="m-0 text-3xl">Nationwide, remote</h3>
+          <p class="mt-4 text-muted">
+            Claude and Grok implementation for clients across the United States. The work is remote and US-based: custom software, agents, and the integrations those systems need.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="record" class="section scroll-mt-24">
+    <div class="wrap">
+      <div class="section-head">
+        <hr class="rule" />
+        <h2 class="m-0 text-4xl md:text-5xl">Track record</h2>
+        <p class="mt-4 max-w-2xl text-lg text-muted">
+          Thirty-seven years of software development experience. That depth shows up as custom builds, integration with systems that were never designed to talk to each other, and code Kewl AI owns with the client after the engagement.
+        </p>
+      </div>
+      {/*
+        TODO: Glenna to supply 2–3 real case studies.
+        Do not invent clients, projects, logos, or results.
+      */}
     </div>
   </section>
 
@@ -385,6 +491,18 @@ const jsonLd = {
           <p class="fee-price">
             {money(hourlyRate)}
             <span>per hour</span>
+          </p>
+        </article>
+        <article class="fee">
+          <div>
+            <h3 class="m-0 text-2xl">One-on-one session</h3>
+            <p class="mt-2 max-w-xl text-muted">
+              {sessionMinutes} minutes for a professional or a retiree. Learn the tools, set up email, calendar, and research helpers, and leave with notes.
+            </p>
+          </div>
+          <p class="fee-price">
+            {money(sessionPrice)}
+            <span>{sessionMinutes} minutes</span>
           </p>
         </article>
         <article class="fee">
