@@ -1,0 +1,337 @@
+---
+import Base from "../layouts/Base.astro";
+import {
+  blockHours,
+  blockPrice,
+  description,
+  email,
+  hourlyRate,
+  mailto,
+  title,
+} from "../data/site";
+
+const money = (n: number) =>
+  new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD",
+    maximumFractionDigits: 0,
+  }).format(n);
+
+const help = [
+  {
+    n: "01",
+    title: "Email and admin",
+    body: "Draft replies in your voice, sort what needs you from what does not, and turn notes into a short list of what to do next.",
+  },
+  {
+    n: "02",
+    title: "Customer questions",
+    body: "Answer the questions you hear every week, in your words, and pass along the ones that need a person.",
+  },
+  {
+    n: "03",
+    title: "Content",
+    body: "First drafts of a page, a post, or a note to customers. You edit. Nothing publishes itself.",
+  },
+  {
+    n: "04",
+    title: "Reports",
+    body: "The spreadsheet you already keep, turned into a short summary you can actually read.",
+  },
+  {
+    n: "05",
+    title: "Choosing tools",
+    body: "A short list that fits your budget and the way you work. Not a tour of everything new this month.",
+  },
+  {
+    n: "06",
+    title: "Training your team",
+    body: "A plain session: what to type, what to check, and what not to paste into a tool.",
+  },
+];
+
+const terms = [
+  ["A model", "The program that writes and answers."],
+  ["A prompt", "The instruction you type. Clearer instructions, better results."],
+  ["Automation", "A repeated task that runs without you clicking through every step."],
+  ["A chatbot", "A helper that answers common questions, in your inbox or on your site."],
+];
+
+const steps = [
+  {
+    n: "1",
+    title: "Talk",
+    body: "A free 30-minute call. You describe how the week actually goes. We say honestly whether AI belongs in it.",
+  },
+  {
+    n: "2",
+    title: "Choose one thing",
+    body: "A small plan: the task, what you will be able to do afterward, what it costs, and what we will leave alone.",
+  },
+  {
+    n: "3",
+    title: "Do it together",
+    body: "We set it up with you. You leave with written steps your team can follow, not a slide deck.",
+  },
+];
+
+const faqs = [
+  {
+    q: "How much does this cost?",
+    a: `The working rate is ${money(hourlyRate)} an hour. The intro call is free. A first piece of work can be ${blockHours} hours at that same rate, ${money(blockPrice)}, for one task. If you need more than that, you get a price before any paid work starts.`,
+  },
+  {
+    q: "Is my information safe?",
+    a: "Before any tool is used, we agree on what should never be pasted into one: passwords, customer lists, and private health or financial details. We pick tools with clear privacy settings. You do not have to hand over your files to get useful advice.",
+  },
+  {
+    q: "Do I need to be technical?",
+    a: "No. If you can write an email, you can do this with us. We handle the setup, and we leave you with steps written in ordinary language.",
+  },
+  {
+    q: "How soon is it useful?",
+    a: "A single task, like reply drafts or a short Monday summary, is what we aim to have ready in the week after the first working session. Wider changes take longer. We will tell you which one you are looking at before you pay.",
+  },
+  {
+    q: "What if AI is the wrong tool?",
+    a: "Then we say so. Some jobs want a simpler checklist, a better form, or a person. The intro call is where that gets decided. You will not be talked into a project.",
+  },
+  {
+    q: "Will you build me an app?",
+    a: "We set up tools that already exist and show you how to run them. We are not a software studio. If your problem needs a custom app, we will tell you on the call.",
+  },
+];
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: "kewl-ai",
+  url: Astro.site?.href,
+  email,
+  description,
+  priceRange: `${money(hourlyRate)} per hour`,
+  currenciesAccepted: "USD",
+  makesOffer: [
+    {
+      "@type": "Offer",
+      name: "Intro call",
+      price: "0",
+      priceCurrency: "USD",
+      description: "Free 30-minute intro call",
+    },
+    {
+      "@type": "Offer",
+      name: "Hourly consulting",
+      price: String(hourlyRate),
+      priceCurrency: "USD",
+      description: "Hands-on AI consulting, billed per hour",
+    },
+    {
+      "@type": "Offer",
+      name: "First block of work",
+      price: String(blockPrice),
+      priceCurrency: "USD",
+      description: `${blockHours} hours on one task, at the hourly rate`,
+    },
+  ],
+};
+---
+
+<Base title={title} description={description} jsonLd={jsonLd}>
+  <section class="wrap grid items-end gap-12 py-14 md:py-20 lg:grid-cols-[1.15fr_0.85fr] lg:py-24">
+    <div>
+      <p class="kicker rise">Plain-language AI consulting</p>
+      <h1 class="rise delay-1 m-0 max-w-[10em] text-[2.55rem] leading-[1.05] sm:text-6xl lg:text-[4.4rem]">
+        You don't have to become an <em class="mark">AI person</em>.
+      </h1>
+      <p class="rise delay-2 mt-6 max-w-xl text-lg text-muted">
+        kewl-ai helps small businesses and individuals use AI for the ordinary work that eats the day: email, admin, customer questions, content, and the numbers you already keep. Normal words. One useful next step.
+      </p>
+      <div class="rise delay-2 mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+        <a class="btn btn-primary" href={mailto}>Book a free intro call</a>
+        <a class="btn btn-secondary" href="#help">See what we actually do</a>
+      </div>
+      <p class="mt-5 text-sm text-muted">
+        Free 30-minute intro. Then {money(hourlyRate)} an hour.
+        <a class="font-semibold text-ink" href={mailto}>{email}</a>
+      </p>
+    </div>
+
+    <aside class="note rise delay-2 p-6 sm:p-8" aria-label="A plain-language example">
+      <p class="kicker">You might be thinking</p>
+      <p class="m-0 font-display text-3xl leading-tight italic">“I should probably be using AI.”</p>
+      <p class="mb-1 mt-6 text-sm font-semibold uppercase tracking-[0.12em] text-olive">What that usually means</p>
+      <p class="m-0 text-muted">A few hours a week go to email, notes, and the same customer questions.</p>
+      <p class="mb-1 mt-5 text-sm font-semibold uppercase tracking-[0.12em] text-olive">A useful first step</p>
+      <p class="m-0 text-muted">Pick one of those hours. Make it take minutes. Learn how to check the work.</p>
+    </aside>
+  </section>
+
+  <section id="start" class="scroll-mt-24 border-t border-line py-16 md:py-24">
+    <div class="wrap grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+      <div>
+        <p class="kicker">01 — The short version</p>
+        <h2 class="m-0 text-4xl leading-tight md:text-5xl">AI, without the vocabulary test</h2>
+        <p class="mt-5 max-w-prose text-lg text-muted">
+          Artificial intelligence, AI for short, is a tool that drafts, sorts, and answers from the instructions you give it. It is fast. It is not in charge. You still decide what is true, what sounds like you, and what gets sent.
+        </p>
+      </div>
+      <dl class="m-0 grid gap-px overflow-hidden rounded-2xl border border-line bg-line">
+        {
+          terms.map(([term, meaning]) => (
+            <div class="grid gap-1 bg-raised px-5 py-4 sm:grid-cols-[9rem_1fr] sm:items-baseline sm:gap-6">
+              <dt class="font-display text-xl">{term}</dt>
+              <dd class="m-0 text-muted">{meaning}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <section id="help" class="scroll-mt-24 bg-olive-soft py-16 md:py-24">
+    <div class="wrap">
+      <p class="kicker">02 — The work</p>
+      <div class="mb-10 max-w-2xl">
+        <h2 class="m-0 text-4xl leading-tight md:text-5xl">What this looks like on a Tuesday</h2>
+        <p class="mt-4 text-lg text-muted">
+          These are the jobs worth starting with. We pick one. If it is not worth doing, we say that too.
+        </p>
+      </div>
+      <ol class="help-list">
+        {
+          help.map((item) => (
+            <li>
+              <h3 class="m-0 text-2xl">
+                <span class="help-num" aria-hidden="true">
+                  {item.n}
+                </span>
+                {item.title}
+              </h3>
+              <p class="mb-0 mt-2 max-w-prose text-muted">{item.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section id="process" class="scroll-mt-24 py-16 md:py-24">
+    <div class="wrap">
+      <p class="kicker">03 — How it works</p>
+      <h2 class="m-0 max-w-2xl text-4xl leading-tight md:text-5xl">Three steps. Then you have something you can use.</h2>
+      <ol class="steps mt-10">
+        {
+          steps.map((step) => (
+            <li>
+              <div class="step-num" aria-hidden="true">
+                {step.n}
+              </div>
+              <h3 class="m-0 text-2xl">{step.title}</h3>
+              <p class="mb-0 mt-2 text-muted">{step.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section id="who" class="scroll-mt-24 border-t border-line py-16 md:py-24">
+    <div class="wrap">
+      <p class="kicker">04 — Who it’s for</p>
+      <h2 class="m-0 max-w-2xl text-4xl leading-tight md:text-5xl">For a business, or for one person with a long list</h2>
+      <div class="who-grid mt-10">
+        <article class="who-card">
+          <h3 class="m-0 font-display text-3xl">A small business</h3>
+          <p class="mb-0 mt-3 text-muted">
+            You run a shop, a practice, a studio, or a small office. You have heard you should “get into AI,” and you would rather have the hours back than start a project. You want it explained the way you would explain it to someone who runs the place.
+          </p>
+        </article>
+        <article class="who-card alt">
+          <h3 class="m-0 font-display text-3xl">An individual</h3>
+          <p class="mb-0 mt-3 text-muted">
+            You work on your own, or you simply want to use these tools without feeling lost. You would rather sit with a person once than watch a pile of videos and hope something sticks.
+          </p>
+        </article>
+      </div>
+      <p class="mt-6 max-w-3xl text-muted">
+        If you need a custom product or a long enterprise program, we will say so on the call. kewl-ai is practical help with tools that already exist.
+      </p>
+    </div>
+  </section>
+
+  <section id="pricing" class="scroll-mt-24 bg-soft py-16 md:py-24">
+    <div class="wrap">
+      <p class="kicker">05 — Pricing</p>
+      <h2 class="m-0 max-w-2xl text-4xl leading-tight md:text-5xl">A clear rate, before you book</h2>
+      <p class="mt-4 max-w-2xl text-lg text-muted">
+        Starting rates, in US dollars. We confirm the price with you on the intro call, before any paid work.
+      </p>
+      <div class="price-grid mt-10">
+        <article class="price">
+          <p class="price-kicker m-0 text-sm font-semibold uppercase tracking-[0.12em] text-olive">Intro call</p>
+          <h3 class="m-0 text-2xl">Talk it through</h3>
+          <p class="price-figure m-0">Free</p>
+          <p class="price-copy m-0 text-muted">30 minutes. Tell us about your week. We will tell you whether AI belongs in it, and where it would help first.</p>
+        </article>
+        <article class="price price-featured">
+          <p class="price-kicker m-0 text-sm font-semibold uppercase tracking-[0.12em]">Working rate</p>
+          <h3 class="m-0 text-2xl">Hourly help</h3>
+          <p class="price-figure m-0">
+            {money(hourlyRate)}
+            <span class="block pt-2 font-sans text-base font-medium tracking-normal">per hour</span>
+          </p>
+          <p class="price-copy m-0">
+            Hands-on help: setting up a tool, writing the steps, teaching your team, or a straight answer about a product someone is selling you.
+          </p>
+        </article>
+        <article class="price">
+          <p class="price-kicker m-0 text-sm font-semibold uppercase tracking-[0.12em] text-olive">A first block</p>
+          <h3 class="m-0 text-2xl">One task</h3>
+          <p class="price-figure m-0 text-[clamp(2.6rem,5vw,3.6rem)]">
+            {money(blockPrice)}
+          </p>
+          <p class="price-copy m-0 text-muted">
+            {blockHours} hours at the same {money(hourlyRate)} rate. One task, written steps, and time to walk you through it. Anything larger is quoted before it starts.
+          </p>
+        </article>
+      </div>
+      <div class="mt-8">
+        <a class="btn btn-primary" href={mailto}>Book a free intro call</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="scroll-mt-24 py-16 md:py-24">
+    <div class="wrap grid gap-8 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16">
+      <div>
+        <p class="kicker">06 — Questions</p>
+        <h2 class="m-0 text-4xl leading-tight md:text-5xl">For people who are new to this</h2>
+      </div>
+      <div class="faq">
+        {
+          faqs.map((item) => (
+            <details>
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="band scroll-mt-24">
+    <div class="wrap py-16 md:py-24">
+      <p class="kicker">07 — The call</p>
+      <h2 class="m-0 max-w-3xl text-4xl leading-tight md:text-6xl">Bring the week you actually have.</h2>
+      <p class="mt-5 max-w-xl text-lg">
+        Tell us what eats your time. A free 30-minute call is enough to find out whether AI should be part of the fix.
+      </p>
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+        <a class="btn btn-primary" href={mailto}>Book a free intro call</a>
+        <a class="btn btn-secondary" href={mailto}>{email}</a>
+      </div>
+    </div>
+  </section>
+</Base>

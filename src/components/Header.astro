@@ -1,0 +1,56 @@
+---
+import Mark from "./Mark.astro";
+import { mailto, nav } from "../data/site";
+---
+
+<header class="site-header" id="top">
+  <div class="wrap flex items-center gap-2 py-2.5 md:gap-3">
+    <a class="logo" href="/">
+      <Mark />
+      <span>kewl<span class="logo-ai">-ai</span></span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="Primary">
+      {
+        nav.map((item) => (
+          <a href={item.href}>{item.label}</a>
+        ))
+      }
+    </nav>
+
+    <div class="header-tools">
+      <div class="theme-switch" role="group" aria-label="Color theme">
+        <button type="button" data-theme-choice="light" aria-pressed="false">Light</button>
+        <button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button>
+      </div>
+      <a class="btn btn-primary header-cta" href={mailto}>Book a call</a>
+      <button
+        class="menu-button"
+        type="button"
+        data-menu-button
+        aria-expanded="false"
+        aria-controls="site-menu"
+      >
+        <span data-menu-label>Menu</span>
+      </button>
+    </div>
+  </div>
+
+  <nav id="site-menu" class="nav-panel" data-menu-panel aria-label="Mobile">
+    {
+      nav.map((item) => (
+        <a href={item.href}>{item.label}</a>
+      ))
+    }
+    <a class="btn btn-primary mt-3" href={mailto}>Book a free intro call</a>
+  </nav>
+</header>
+
+<script is:inline>
+  (function () {
+    var theme = document.documentElement.getAttribute("data-theme");
+    document.querySelectorAll("[data-theme-choice]").forEach(function (btn) {
+      btn.setAttribute("aria-pressed", String(btn.getAttribute("data-theme-choice") === theme));
+    });
+  })();
+</script>
