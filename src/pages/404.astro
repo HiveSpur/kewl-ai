@@ -1,16 +1,16 @@
 ---
 import Base from "../layouts/Base.astro";
-import { email, mailto } from "../data/site";
+import ContactLinks from "../components/ContactLinks.astro";
 ---
 
 <Base title="Page not available — Kewl AI" description="That page is not part of the Kewl AI site." noindex>
   <section class="wrap py-24 md:py-32">
     <hr class="rule" />
     <h1 class="m-0 max-w-[12ch] text-5xl md:text-6xl">This page is not available.</h1>
-    <p class="mt-5 max-w-xl text-lg text-muted">Return to the practice, or write to Glenna.</p>
-    <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+    <p class="mt-5 max-w-xl text-lg text-muted">Return to Kewl AI, or reach Glenna directly.</p>
+    <div class="mt-8">
       <a class="btn btn-primary" href="/">Return to Kewl AI</a>
-      <a class="btn btn-secondary" href={mailto}>{email}</a>
     </div>
+    <ContactLinks />
   </section>
 </Base>

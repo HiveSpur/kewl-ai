@@ -1,187 +1,12 @@
 ---
 import Base from "../layouts/Base.astro";
 import FlowDemo from "../components/FlowDemo.astro";
-import {
-  blockHours,
-  blockPrice,
-  description,
-  email,
-  hourlyRate,
-  mailto,
-  sessionMinutes,
-  sessionPrice,
-  title,
-} from "../data/site";
+import ClosingCta from "../components/ClosingCta.astro";
+import ContactLinks from "../components/ContactLinks.astro";
+import { description, email, hourlyRate, mailto, phoneDisplay, teasers, title } from "../data/site";
 
 const money = (n: number) =>
-  new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency: "USD",
-    maximumFractionDigits: 0,
-  }).format(n);
-
-const businessCategories = [
-  {
-    id: "revenue",
-    title: "Revenue and customer-facing automation",
-    lede: "Answer faster, and spend less to win and keep the customer.",
-    services: [
-      {
-        id: "leads",
-        title: "Lead qualification and speed to lead",
-        body: "Inbound interest from a form, email, or chat is enriched, scored for fit, and met with a personal reply within seconds. Warm leads are worked while they are still warm.",
-      },
-      {
-        id: "support",
-        title: "Round-the-clock support triage",
-        body: "Routine questions are resolved across web chat, SMS, and email from your own knowledge, at any hour. Complex issues reach a person with the context attached, which lowers the cost of first-line support.",
-      },
-      {
-        id: "outbound",
-        title: "Outbound built for the account",
-        body: "Research on each prospect becomes email, ad copy, and follow-up that changes as they engage. The result is more relevant conversations, and less spent on generic outreach.",
-      },
-    ],
-  },
-  {
-    id: "operations",
-    title: "Operations and back-office efficiency",
-    lede: "Take repeated administration off the team, and keep the records current.",
-    services: [
-      {
-        id: "documents",
-        title: "Documents into the system of record",
-        body: "Invoices, purchase orders, receipts, and contracts are read, checked, and written into the ERP, CRM, or accounting system. Staff stop retyping, and the books stay current.",
-      },
-      {
-        id: "knowledge",
-        title: "Answers from the files you already have",
-        body: "Employees ask in plain language and receive cited answers from the sources they are allowed to see, including Notion, Google Drive, Slack, and SharePoint. Less time is lost to searching and to the same question asked twice.",
-      },
-      {
-        id: "onboarding",
-        title: "Client onboarding that starts itself",
-        body: "On a signed contract, the workspace is created, the welcome packet goes out, intake is collected, and the kickoff is scheduled. New work begins without a scramble.",
-      },
-      {
-        id: "meetings",
-        title: "Meetings that update the pipeline",
-        body: "Calls are transcribed, action items and follow-ups are drafted, and the CRM stage and fields are updated. The record matches the conversation, without an evening of cleanup.",
-      },
-    ],
-  },
-  {
-    id: "strategy",
-    title: "Strategy, integration, and governance",
-    lede: "Decide what is worth automating, connect it to the systems you run, and keep it safe.",
-    services: [
-      {
-        id: "readiness",
-        title: "Readiness and a return-on-investment roadmap",
-        body: "Workflows are mapped, the costly bottlenecks are named, and the time and cost at stake are estimated. You see what to automate first, and what to leave alone.",
-      },
-      {
-        id: "integration",
-        title: "Integration with the systems you already run",
-        body: "When a standard connector cannot reach an older system, we build the link, with n8n, Make, or a custom service. Newer models can then act on the records you already keep.",
-      },
-      {
-        id: "guardrails",
-        title: "Governance leadership can stand behind",
-        body: "Privacy controls, role-based access, redaction of personal data, and a person in the loop before a sensitive step proceeds. The work moves faster without putting the business at risk.",
-      },
-    ],
-  },
-];
-
-const personal = [
-  {
-    id: "productivity",
-    n: "01",
-    title: "Personal productivity",
-    body: "The hours that disappear into administration are named, and the ones worth handing to a tool are set up so they stay finished.",
-  },
-  {
-    id: "household",
-    n: "02",
-    title: "Email, calendar, bills, and errands",
-    body: "The recurring personal load is organized: what needs a reply, what needs a reminder, and what can be drafted ahead of the week.",
-  },
-  {
-    id: "writing",
-    n: "03",
-    title: "Research and writing",
-    body: "Reading, notes, and first drafts are structured so the judgment stays yours and the assembly work does not.",
-  },
-  {
-    id: "personal-tools",
-    n: "04",
-    title: "Tools chosen and set up for you",
-    body: "A short list of platforms that fit how you actually live, configured so you can run them without a specialist beside you.",
-  },
-];
-
-const steps = [
-  {
-    n: "01",
-    title: "Discover",
-    body: "A complimentary 30-minute consultation, then a structured review of the work or the personal week, the tools in use, and the constraints.",
-  },
-  {
-    n: "02",
-    title: "Design",
-    body: "A defined recommendation for the business or for you: the opportunity, the approach, the cost, and what will be left unchanged.",
-  },
-  {
-    n: "03",
-    title: "Deploy",
-    body: "The software is built and put in place with the team, or with you if you work alone, including connections to systems already in use. It is documented so it continues without an advisor present.",
-  },
-  {
-    n: "04",
-    title: "Enable",
-    body: "Training, operating rules, and a short period of support so the change holds after the engagement ends.",
-  },
-];
-
-const faqs = [
-  {
-    q: "What does an engagement cost?",
-    a: `Advisory is offered from ${money(hourlyRate)} an hour. The opening consultation is complimentary and lasts 30 minutes. An initial engagement is ${money(blockPrice)}, ${blockHours} hours at the advisory rate, applied to one outcome. A one-on-one session for an individual is ${money(sessionPrice)} for ${sessionMinutes} minutes. Further work is priced before it begins.`,
-  },
-  {
-    q: "How is client information handled?",
-    a: "Before any tool is used, we agree what may be placed in it. Credentials, customer lists, and sensitive personal, health, or financial records are excluded unless the tool's terms and your obligations clearly permit it. A recommendation does not require Kewl AI to retain your files.",
-  },
-  {
-    q: "Do I need to be technical?",
-    a: "No. The usual counterparts are owners, operators, and individuals managing their own work and household. Where a technical lead should be included, that is stated at the start.",
-  },
-  {
-    q: "What does the first engagement produce?",
-    a: "A written recommendation on one outcome, for a business or for a personal system: where time or overhead can actually be recovered, which approach to take, and what it will require. A broader program, such as several automations or an integration, is a separate scope, agreed before it starts.",
-  },
-  {
-    q: "What if AI is the wrong investment?",
-    a: "Then that is the advice. A business may need a process change or no new tool. A personal week may need a simpler routine. The consultation exists to reach that conclusion before time or money is committed.",
-  },
-  {
-    q: "Can this connect to the systems we already use?",
-    a: "Yes. Where a standard connector is enough, we use it. Where it is not, we build the integration, including with n8n, Make, or a custom service, so newer models can work with older systems. Access controls and a human approval step are part of that work.",
-  },
-  {
-    q: "Is this only for companies?",
-    a: `No. Businesses and individuals are equal parts of the practice. A one-on-one session is ${money(sessionPrice)} for ${sessionMinutes} minutes: learn the tools, set up helpers for email, calendar, and research, and leave with notes.`,
-  },
-  {
-    q: "Which AI platforms do you work with?",
-    a: "Mainly Claude, including Claude Code, and Grok, including Grok Bot setup. The work covers implementation, setup, agents and MCP integrations, and training. Other platforms are used when they are the right fit.",
-  },
-  {
-    q: "Where do you work?",
-    a: "In Southern Utah and across Utah, on site or locally, for small businesses in healthcare, construction, restaurants, and hotels, including St. George and Washington County. Nationwide work is remote and US-based, chiefly Claude and Grok implementation.",
-  },
-];
+  new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(n);
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -189,39 +14,11 @@ const jsonLd = {
   name: "Kewl AI",
   url: Astro.site?.href,
   email,
+  telephone: phoneDisplay,
   description,
   priceRange: `From ${money(hourlyRate)} per hour`,
   currenciesAccepted: "USD",
-  makesOffer: [
-    {
-      "@type": "Offer",
-      name: "Complimentary consultation",
-      price: "0",
-      priceCurrency: "USD",
-      description: "30-minute consultation",
-    },
-    {
-      "@type": "Offer",
-      name: "Advisory",
-      price: String(hourlyRate),
-      priceCurrency: "USD",
-      description: "Advisory, billed per hour",
-    },
-    {
-      "@type": "Offer",
-      name: "Initial engagement",
-      price: String(blockPrice),
-      priceCurrency: "USD",
-      description: `${blockHours} hours of advisory applied to one outcome`,
-    },
-    {
-      "@type": "Offer",
-      name: "One-on-one AI session",
-      price: String(sessionPrice),
-      priceCurrency: "USD",
-      description: `${sessionMinutes}-minute session for an individual`,
-    },
-  ],
+  areaServed: ["Southern Utah", "United States"],
 };
 ---
 
@@ -240,13 +37,13 @@ const jsonLd = {
           The same engineering standard applies to a business and to a personal life. This is custom work, not a packaged automation install.
         </p>
         <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-          <a class="btn btn-primary" href={mailto}>Request a consultation</a>
-          <a class="btn btn-secondary" href="#practice">For businesses and individuals</a>
+          <a class="btn btn-primary" href={mailto}>Request a Consultation</a>
+          <a class="btn btn-secondary" href="#applications">For businesses and individuals</a>
         </div>
         <p class="mt-6 text-sm text-muted">
           Advisory from {money(hourlyRate)} an hour. Fees are confirmed before paid work.
-          <a href={mailto}>{email}</a>
         </p>
+        <ContactLinks />
       </div>
       <FlowDemo
         caption="Illustrative example. A note is read, summarized, placed on a calendar, and turned into a task."
@@ -268,292 +65,50 @@ const jsonLd = {
     </div>
   </section>
 
-  <section id="practice" class="section scroll-mt-24">
+  <section id="applications" class="section anchor">
     <div class="wrap">
-      <div class="section-head">
+        <div class="section-head">
         <hr class="rule" />
-        <h2 class="m-0 text-4xl md:text-5xl">Services</h2>
+        <h2 class="m-0 text-4xl md:text-5xl">The Same Expertise. Two Different Applications.</h2>
         <p class="mt-4 text-lg text-muted">
-          Custom software and AI, sold on the outcome: time returned, lower overhead, and revenue that is not left waiting. Businesses and individuals are equal parts of the practice.
+          Whether we're helping a business improve operations or helping an individual make everyday life easier, the approach is the same: understand the challenge, identify the right solution, and deliver practical results.
         </p>
-      </div>
-
-      <div id="businesses" class="audience-block scroll-mt-24">
-        <h3 class="audience">For businesses</h3>
-        <FlowDemo
-          compact
-          caption="Illustrative example. An invoice is read, the fields are logged, and the team is notified."
-          steps={[
-            { kicker: "Invoice", title: "Received", detail: "A supplier invoice arrives." },
-            { kicker: "Extracted", title: "Fields read", detail: "Vendor, date, and amount." },
-            { kicker: "Logged", title: "Spreadsheet", detail: "A row is added." },
-            { kicker: "Notified", title: "Team", detail: "The right person is told." },
-          ]}
-        />
-        {
-          businessCategories.map((category) => (
-            <div id={category.id} class="service-cat scroll-mt-24">
-              <h4 class="service-cat-title">{category.title}</h4>
-              <p class="mt-2 max-w-2xl text-muted">{category.lede}</p>
-              <div class="service-grid">
-                {category.services.map((service) => (
-                  <article id={service.id}>
-                    <h5>{service.title}</h5>
-                    <p>{service.body}</p>
-                  </article>
-                ))}
-              </div>
-            </div>
-          ))
-        }
-      </div>
-
-      <div id="individuals" class="audience-block scroll-mt-24">
-        <h3 class="audience">For individuals</h3>
-        <article class="session">
-          <div>
-            <h4>One-on-one AI session</h4>
-            <p>
-              {sessionMinutes} minutes for professionals and retirees. Learn the tools, set up helpers for email, calendar, and research, and leave with notes you can use.
-            </p>
-          </div>
-          <p class="fee-price">
-            {money(sessionPrice)}
-            <span>{sessionMinutes} minutes</span>
-          </p>
-        </article>
-        <FlowDemo
-          compact
-          caption="Illustrative example. An inbox is sorted, a bill reminder is set, and a weekly plan is drafted."
-          steps={[
-            { kicker: "Inbox", title: "Triaged", detail: "Reply, wait, or file." },
-            { kicker: "Bills", title: "Reminder set", detail: "What is due is flagged." },
-            { kicker: "Week", title: "Plan drafted", detail: "The days ahead, in outline." },
-            { kicker: "You", title: "Review", detail: "Nothing sends without you." },
-          ]}
-        />
-        <ol class="practice mt-6">
-          {
-            personal.map((item) => (
-              <li id={item.id} class="scroll-mt-24">
-                <span class="index-num">{item.n}</span>
-                <h4>{item.title}</h4>
-                <p>{item.body}</p>
-              </li>
-            ))
-          }
-        </ol>
-      </div>
-    </div>
-  </section>
-
-  <section id="platforms" class="section scroll-mt-24">
-    <div class="wrap">
-      <div class="section-head">
-        <hr class="rule" />
-        <h2 class="m-0 text-4xl md:text-5xl">Claude and Grok</h2>
-        <p class="mt-4 text-lg text-muted">
-          We work mainly with Claude, including Claude Code, and with Grok, including Grok Bot setup. Other platforms are used when they are the right instrument for the job.
-        </p>
-      </div>
-      <div class="platform-grid">
-        <article>
-          <h3>Implementation</h3>
-          <p class="text-muted">The model is put into the software and the workflow, not left as a chat window on the side.</p>
-        </article>
-        <article>
-          <h3>Setup</h3>
-          <p class="text-muted">Accounts, projects, and Grok Bot are configured so the people who will use them can start without a specialist in the room.</p>
-        </article>
-        <article>
-          <h3>Agents and MCP</h3>
-          <p class="text-muted">Agents and MCP integrations connect Claude or Grok to the files, tools, and systems the work actually depends on.</p>
-        </article>
-        <article>
-          <h3>Training</h3>
-          <p class="text-muted">The team, or the individual, learns what to trust, what to check, and how to keep using the setup after we leave.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section id="where" class="section scroll-mt-24">
-    <div class="wrap">
-      <div class="section-head">
-        <hr class="rule" />
-        <h2 class="m-0 text-4xl md:text-5xl">Where we work</h2>
       </div>
       <div class="who">
         <article>
-          <h3 class="m-0 text-3xl">Southern Utah and Utah</h3>
+          <h3 class="audience">For Businesses</h3>
           <p class="mt-4 text-muted">
-            On-site or local help for small businesses in healthcare, construction, restaurants, and hotels. St. George and Washington County are home ground. The rest of Utah is the same practice, close enough to sit with the team.
+            You need experienced technology guidance to make informed decisions about software, AI, automation, and operational improvements. Whether you're evaluating an investment, modernizing systems, or looking to reduce costs, we help you identify opportunities, assess the options, and build a practical path forward.
           </p>
         </article>
         <article>
-          <h3 class="m-0 text-3xl">Nationwide, remote</h3>
+          <h3 class="audience">For Individuals</h3>
           <p class="mt-4 text-muted">
-            Claude and Grok implementation for clients across the United States. The work is remote and US-based: custom software, agents, and the integrations those systems need.
+            You want to spend less time managing everyday tasks and more time doing what matters. We bring the same professional expertise to your personal productivity, helping simplify email, calendars, bills, errands, research, and the technology you use every day.
           </p>
         </article>
       </div>
     </div>
   </section>
 
-  <section id="record" class="section scroll-mt-24">
+  <section class="section" aria-labelledby="explore-title">
     <div class="wrap">
       <div class="section-head">
         <hr class="rule" />
-        <h2 class="m-0 text-4xl md:text-5xl">Track record</h2>
-        <p class="mt-4 max-w-2xl text-lg text-muted">
-          Thirty-seven years of software development experience. That depth shows up as custom builds, integration with systems that were never designed to talk to each other, and code Kewl AI owns with the client after the engagement.
-        </p>
+        <h2 id="explore-title" class="m-0 text-4xl md:text-5xl">On this site</h2>
       </div>
-      {/*
-        TODO: Glenna to supply 2–3 real case studies.
-        Do not invent clients, projects, logos, or results.
-      */}
-    </div>
-  </section>
-
-  <section id="engagement" class="section scroll-mt-24">
-    <div class="wrap">
-      <div class="section-head">
-        <hr class="rule" />
-        <h2 class="m-0 text-4xl md:text-5xl">How an engagement proceeds</h2>
-        <p class="mt-4 text-lg text-muted">
-          Four stages, whether the client is a business or one person. Each stage ends with something usable, or a decision to stop.
-        </p>
-      </div>
-      <ol class="steps">
+      <div class="teasers grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
         {
-          steps.map((step) => (
-            <li>
-              <span class="step-num">{step.n}</span>
-              <h3 class="m-0 text-2xl">{step.title}</h3>
-              <p class="mt-3 text-muted">{step.body}</p>
-            </li>
-          ))
-        }
-      </ol>
-    </div>
-  </section>
-
-  <section id="clients" class="section scroll-mt-24">
-    <div class="wrap">
-      <div class="section-head">
-        <hr class="rule" />
-        <h2 class="m-0 max-w-[18ch] text-4xl md:text-5xl">The same standard, two settings</h2>
-      </div>
-      <div class="who">
-        <article>
-          <h3 class="m-0 text-3xl">A business</h3>
-          <p class="mt-4 text-muted">
-            You are accountable for an operation and need a senior view before budget, headcount, or a vendor contract is committed. The engagement is scoped to a decision.
-          </p>
-        </article>
-        <article>
-          <h3 class="m-0 text-3xl">A personal life</h3>
-          <p class="mt-4 text-muted">
-            You want the same rigor applied to email, the calendar, bills, errands, research, and the tools you use yourself. The scope is sized to one person.
-          </p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section id="fees" class="section scroll-mt-24">
-    <div class="wrap">
-      <div class="section-head">
-        <hr class="rule" />
-        <h2 class="m-0 text-4xl md:text-5xl">Fees</h2>
-        <p class="mt-4 text-lg text-muted">
-          Advisory from {money(hourlyRate)} an hour. Figures are in US dollars and are confirmed before any paid work.
-        </p>
-      </div>
-      <div class="fees">
-        <article class="fee">
-          <div>
-            <h3 class="m-0 text-2xl">Complimentary consultation</h3>
-            <p class="mt-2 max-w-xl text-muted">
-              Thirty minutes. We determine whether an engagement is warranted, and what the first decision should be.
-            </p>
-          </div>
-          <p class="fee-price">No fee</p>
-        </article>
-        <article class="fee fee-lead">
-          <div>
-            <h3 class="m-0 text-2xl">Advisory</h3>
-            <p class="mt-2 max-w-xl text-muted">
-              Strategy, integration, governance, and hands-on setup, for a business outcome or for your own life.
-            </p>
-          </div>
-          <p class="fee-price">
-            {money(hourlyRate)}
-            <span>per hour</span>
-          </p>
-        </article>
-        <article class="fee">
-          <div>
-            <h3 class="m-0 text-2xl">One-on-one session</h3>
-            <p class="mt-2 max-w-xl text-muted">
-              {sessionMinutes} minutes for a professional or a retiree. Learn the tools, set up email, calendar, and research helpers, and leave with notes.
-            </p>
-          </div>
-          <p class="fee-price">
-            {money(sessionPrice)}
-            <span>{sessionMinutes} minutes</span>
-          </p>
-        </article>
-        <article class="fee">
-          <div>
-            <h3 class="m-0 text-2xl">Initial engagement</h3>
-            <p class="mt-2 max-w-xl text-muted">
-              {blockHours} hours at the advisory rate, applied to one outcome: a readiness roadmap, a first automation, or a personal system for the week. Further work is quoted before it starts.
-            </p>
-          </div>
-          <p class="fee-price">
-            {money(blockPrice)}
-            <span>{blockHours} hours</span>
-          </p>
-        </article>
-      </div>
-      <div class="mt-8">
-        <a class="btn btn-primary" href={mailto}>Request a consultation</a>
-      </div>
-    </div>
-  </section>
-
-  <section id="questions" class="section scroll-mt-24">
-    <div class="wrap grid gap-10 lg:grid-cols-[0.75fr_1.25fr] lg:gap-16">
-      <div>
-        <hr class="rule" />
-        <h2 class="m-0 text-4xl md:text-5xl">Questions</h2>
-      </div>
-      <div class="faq">
-        {
-          faqs.map((item) => (
-            <details>
-              <summary>{item.q}</summary>
-              <p>{item.a}</p>
-            </details>
+          teasers.map((item) => (
+            <a href={item.href}>
+              <span class="teaser-label">{item.label}</span>
+              <p>{item.line}</p>
+            </a>
           ))
         }
       </div>
     </div>
   </section>
 
-  <section id="contact" class="band scroll-mt-24">
-    <div class="wrap py-16 md:py-24">
-      <hr class="rule" />
-      <h2 class="m-0 max-w-[16ch] text-4xl md:text-6xl">Begin with the decision in front of you, at work or at home.</h2>
-      <p class="mt-5 max-w-xl text-lg">
-        A 30-minute consultation is enough to determine whether an engagement is the right next step.
-      </p>
-      <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-        <a class="btn btn-primary" href={mailto}>Request a consultation</a>
-        <a class="btn btn-secondary" href={mailto}>{email}</a>
-      </div>
-    </div>
-  </section>
+  <ClosingCta />
 </Base>

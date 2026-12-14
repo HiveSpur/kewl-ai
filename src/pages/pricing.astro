@@ -1,0 +1,75 @@
+---
+import Base from "../layouts/Base.astro";
+import ClosingCta from "../components/ClosingCta.astro";
+
+const fees = [
+  {
+    name: "Complimentary Consultation",
+    price: "No charge",
+    unit: "30 minutes",
+    body: "Let's discuss your goals, challenges, and opportunities. We'll determine whether we can help, what makes sense to tackle first, and whether a paid engagement is the right next step.",
+    lead: false,
+  },
+  {
+    name: "Technology Advisory and Consulting",
+    price: "$175",
+    unit: "per hour",
+    body: "Professional technology guidance, AI strategy, custom software consulting, systems integration, governance, and hands-on implementation. Available for businesses and individuals.",
+    lead: false,
+  },
+  {
+    name: "One-on-One AI Coaching",
+    price: "$199",
+    unit: "90 minutes",
+    body: "Personalized AI training for professionals and retirees. Learn practical AI tools, configure helpful assistants for email, calendars, research, and everyday productivity, and leave with the knowledge and notes to continue independently.",
+    lead: true,
+  },
+  {
+    name: "Initial Engagement",
+    price: "$700",
+    unit: "4 hours",
+    body: "A focused, four-hour engagement dedicated to delivering one tangible outcome. Depending on your needs, this could include an AI readiness roadmap, an initial automation, a technology assessment, or a personalized productivity system.",
+    lead: false,
+  },
+];
+---
+
+<Base
+  title="Pricing — Kewl AI"
+  description="Complimentary 30-minute consultation, advisory at $175 per hour, a 90-minute coaching session at $199, and a four-hour initial engagement at $700."
+>
+  <section class="page-intro">
+    <div class="wrap">
+      <hr class="rule" />
+      <h1 class="m-0 max-w-[16ch] text-4xl md:text-6xl">Straightforward, Transparent Pricing</h1>
+      <p class="mt-5 max-w-2xl text-lg text-muted">
+        Whether you need strategic guidance, hands-on implementation, or personalized AI coaching, our pricing is straightforward. Every engagement starts with a conversation, and all costs are agreed upon before paid work begins.
+      </p>
+      <p class="mt-4 text-muted">All prices are in US dollars.</p>
+    </div>
+  </section>
+
+  <section class="section" style="border-top: 0; padding-top: 0;">
+    <div class="wrap">
+      <div class="fees">
+        {
+          fees.map((fee) => (
+            <article class:list={["fee", fee.lead && "fee-lead"]}>
+              <div>
+                <h2 class="m-0 text-2xl">{fee.name}</h2>
+                <p class="mt-2 max-w-xl text-muted">{fee.body}</p>
+              </div>
+              <p class="fee-price">
+                {fee.price}
+                <span>{fee.unit}</span>
+              </p>
+            </article>
+          ))
+        }
+      </div>
+      <p class="mt-8 max-w-2xl text-muted">Additional work is scoped and quoted separately before proceeding.</p>
+    </div>
+  </section>
+
+  <ClosingCta />
+</Base>

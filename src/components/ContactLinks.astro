@@ -1,0 +1,8 @@
+---
+import { email, mailto, phoneDisplay, phoneHref } from "../data/site";
+---
+
+<p class="contact-line">
+  <a href={mailto} aria-label={`Email Glenna at ${email}`}>{email}</a>
+  <a href={phoneHref} aria-label={`Call Glenna at ${phoneDisplay}`}>{phoneDisplay}</a>
+</p>

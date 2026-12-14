@@ -1,0 +1,55 @@
+---
+import Base from "../layouts/Base.astro";
+import ClosingCta from "../components/ClosingCta.astro";
+
+const items = [
+  {
+    title: "Implementation",
+    body: "Put AI to work where it matters. Integrate Claude and Grok into existing applications, business processes, and development workflows to solve real problems and deliver measurable results.",
+  },
+  {
+    title: "Configuration and Setup",
+    body: "Get your AI environment configured and ready to use. From accounts, projects, and custom instructions to Grok Bots and development environments, we establish the foundation for productive, reliable AI adoption.",
+  },
+  {
+    title: "AI Agents and MCP Integrations",
+    body: "Extend AI capabilities with custom agents and Model Context Protocol (MCP) integrations. Connect AI models to the files, applications, tools, and business systems they need to perform meaningful work.",
+  },
+  {
+    title: "Training and Enablement",
+    body: "Give your team the knowledge and confidence to work effectively with AI. Learn how to use AI tools, build productive workflows, evaluate results, and understand when human review is essential. Our goal is to leave you with capabilities you can maintain and grow independently.",
+  },
+];
+---
+
+<Base
+  title="Claude & Grok — Kewl AI"
+  description="Implementation and setup for Claude, including Claude Code, and Grok, including custom Grok Bot development."
+>
+  <section class="page-intro">
+    <div class="wrap">
+      <hr class="rule" />
+      <h1 class="m-0 max-w-[16ch] text-4xl md:text-6xl">Claude and Grok Solutions</h1>
+      <p class="mt-5 max-w-2xl text-lg text-muted">
+        We specialize in implementing and optimizing AI platforms, with a primary focus on Anthropic's Claude—including Claude Code—and xAI's Grok, including custom Grok Bot development and configuration. We help individuals and businesses move beyond basic AI conversations to build practical, integrated AI solutions that improve how work gets done.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" style="border-top: 0; padding-top: 0;">
+    <div class="wrap">
+      <div class="service-grid">
+        {
+          items.map((item) => (
+            <article>
+              <h2>{item.title}</h2>
+              <p>{item.body}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <ClosingCta />
+</Base>

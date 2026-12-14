@@ -1,6 +1,8 @@
 ---
 import Mark from "./Mark.astro";
 import { mailto, nav } from "../data/site";
+
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 ---
 
 <header class="site-header" id="top">
@@ -13,7 +15,9 @@ import { mailto, nav } from "../data/site";
     <nav class="desktop-nav" aria-label="Primary">
       {
         nav.map((item) => (
-          <a href={item.href}>{item.label}</a>
+          <a href={item.href} aria-current={path === item.href ? "page" : undefined}>
+            {item.label}
+          </a>
         ))
       }
     </nav>
@@ -23,7 +27,7 @@ import { mailto, nav } from "../data/site";
         <button type="button" data-theme-choice="light" aria-pressed="false">Light</button>
         <button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button>
       </div>
-      <a class="btn btn-primary header-cta" href={mailto}>Consultation</a>
+      <a class="btn btn-primary header-cta" href={mailto}>Request a Consultation</a>
       <button
         class="menu-button"
         type="button"
@@ -36,13 +40,15 @@ import { mailto, nav } from "../data/site";
     </div>
   </div>
 
-  <nav id="site-menu" class="nav-panel" data-menu-panel aria-label="Menu">
+  <nav id="site-menu" class="nav-panel" data-menu-panel aria-label="Menu" hidden>
     {
       nav.map((item) => (
-        <a href={item.href}>{item.label}</a>
+        <a href={item.href} aria-current={path === item.href ? "page" : undefined}>
+          {item.label}
+        </a>
       ))
     }
-    <a class="btn btn-primary mt-3" href={mailto}>Request a consultation</a>
+    <a class="btn btn-primary mt-3" href={mailto}>Request a Consultation</a>
   </nav>
 </header>
 

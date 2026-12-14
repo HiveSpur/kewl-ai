@@ -45,10 +45,16 @@ function initMenu() {
   const label = document.querySelector<HTMLElement>("[data-menu-label]");
   if (!button || !panel || !label) return;
 
+  const main = document.getElementById("main");
+  const footer = document.querySelector("footer");
+
   const setOpen = (open: boolean) => {
     panel.classList.toggle("is-open", open);
+    panel.hidden = !open;
     button.setAttribute("aria-expanded", String(open));
     label.textContent = open ? "Close" : "Menu";
+    if (main) main.inert = open;
+    if (footer) footer.inert = open;
   };
 
   button.addEventListener("click", () => {
@@ -78,7 +84,7 @@ function initMenu() {
     if (!panel.contains(target) && !button.contains(target)) setOpen(false);
   });
 
-  const desktop = window.matchMedia("(min-width: 1180px)");
+  const desktop = window.matchMedia("(min-width: 1024px)");
   desktop.addEventListener("change", () => {
     if (desktop.matches) setOpen(false);
   });
