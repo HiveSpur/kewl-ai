@@ -1,0 +1,34 @@
+---
+interface Step {
+  kicker: string;
+  title: string;
+  detail: string;
+}
+
+interface Props {
+  caption: string;
+  steps: Step[];
+  compact?: boolean;
+}
+
+const { caption, steps, compact = false } = Astro.props;
+---
+
+<figure class:list={["vignette", compact && "vignette-compact"]}>
+  <div class="vignette-ui" aria-hidden="true">
+    <p class="vignette-flag">Illustrative</p>
+    <ol class="vflow">
+      {
+        steps.map((step, index) => (
+          <li class="vstep" style={`--i:${index}`}>
+            {index > 0 && <span class="vine"></span>}
+            <span class="vk">{step.kicker}</span>
+            <strong>{step.title}</strong>
+            <span class="vd">{step.detail}</span>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+  <figcaption>{caption}</figcaption>
+</figure>

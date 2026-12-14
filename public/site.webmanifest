@@ -1,11 +1,11 @@
 {
-  "name": "kewl.ai",
-  "short_name": "kewl.ai",
-  "description": "AI advisory for owners and executives.",
+  "name": "Kewl AI",
+  "short_name": "Kewl AI",
+  "description": "AI advisory for businesses and individuals.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#F4F1EA",
-  "theme_color": "#10151C",
+  "background_color": "#F5F7FA",
+  "theme_color": "#0A1020",
   "icons": [
     {
       "src": "/icon-192.png",

@@ -8,22 +8,22 @@ import { email, mailto, nav } from "../data/site";
     <div>
       <a class="logo" href="/">
         <Mark />
-        <span class="wordmark">kewl<span class="wordmark-dot">.</span>ai</span>
+        <span class="wordmark">Kewl AI</span>
       </a>
-      <p class="mt-4 max-w-sm text-muted">AI advisory for owners and executives.</p>
+      <p class="mt-4 max-w-sm text-muted">AI advisory for businesses and individuals.</p>
     </div>
     <div class="flex flex-col">
       <a class="font-medium text-ink" href={mailto}>{email}</a>
       <nav class="mt-2 flex flex-wrap gap-x-5" aria-label="Footer">
         {
           nav.map((item) => (
-            <a class="text-muted no-underline hover:text-brass" href={item.href}>
+            <a class="text-muted no-underline hover:text-accent" href={item.href}>
               {item.label}
             </a>
           ))
         }
       </nav>
-      <p class="m-0 mt-4 text-sm text-muted">© {new Date().getFullYear()} kewl.ai</p>
+      <p class="m-0 mt-4 text-sm text-muted">© {new Date().getFullYear()} Kewl AI</p>
     </div>
   </div>
 </footer>

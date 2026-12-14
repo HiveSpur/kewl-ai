@@ -1,6 +1,6 @@
-# kewl.ai
+# Kewl AI
 
-Marketing site for kewl.ai, an AI advisory practice for owners, executives, and individuals.
+Marketing site for Kewl AI, an AI advisory practice for businesses and individuals.
 
 The site is a static Astro app. Every consultation link opens an email to glenna@kewl-ai.com. There is no form and no database.
 
