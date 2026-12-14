@@ -1,6 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" fill="#0A1020"/>
-  <path d="M8.2 4.2v23.6" fill="none" stroke="#F5F7FA" stroke-width="3.15" stroke-linecap="square"/>
-  <path d="M9.6 15.15 23.4 5.4" fill="none" stroke="#F5F7FA" stroke-width="3.15" stroke-linecap="square"/>
-  <path d="M9.6 16.85 24.1 27.2" fill="none" stroke="#7C9BFF" stroke-width="3.15" stroke-linecap="square"/>
+  <style>
+    .tile { fill: #0A1020; }
+    .glyph { stroke: #F5F7FA; }
+    .arm { stroke: #7C9BFF; }
+    @media (prefers-color-scheme: dark) {
+      .tile { fill: #F5F7FA; }
+      .glyph { stroke: #0A1020; }
+      .arm { stroke: #2B4FD8; }
+    }
+  </style>
+  <rect class="tile" width="32" height="32" rx="4"/>
+  <path class="glyph" d="M9.4 7.4v17.2" fill="none" stroke-width="3.5" stroke-linecap="square"/>
+  <path class="glyph" d="M11.2 15.3 22.6 7.6" fill="none" stroke-width="3.5" stroke-linecap="square"/>
+  <path class="arm" d="M11.2 16.7 23 24.8" fill="none" stroke-width="3.5" stroke-linecap="square"/>
 </svg>
