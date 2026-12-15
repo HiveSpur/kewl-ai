@@ -13,7 +13,7 @@ export const phoneHref = `tel:${phoneTel}`;
 export const title = "AI Consultant | St. George & Southern Utah | Kewl AI";
 
 export const description =
-  "AI consulting for St. George, Cedar City, and Southern Utah. Advice first, then we design and build. 37 years. From $175 an hour.";
+  "AI consulting for St. George, Cedar City, and Southern Utah. Advice first, then I design and build. 37 years. From $175 an hour.";
 
 export const hourlyRate = 175;
 export const blockHours = 4;

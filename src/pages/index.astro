@@ -3,34 +3,29 @@ import Base from "../layouts/Base.astro";
 import FlowDemo from "../components/FlowDemo.astro";
 import ClosingCta from "../components/ClosingCta.astro";
 import ContactLinks from "../components/ContactLinks.astro";
-import { description, hourlyRate, mailto, teasers, title } from "../data/site";
-
-const money = (n: number) =>
-  new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(n);
+import { description, mailto, teasers, title } from "../data/site";
 ---
 
 <Base title={title} description={description}>
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <p class="eyebrow rise">AI consulting, then the build</p>
-        <h1 class="rise rise-late m-0 max-w-[14ch] text-[2.7rem] sm:text-6xl lg:text-[4.15rem]">
-          Where AI belongs in your work and in your life.
+        <h1 class="rise m-0 max-w-[14ch] text-[2.7rem] sm:text-6xl lg:text-[4.15rem]">
+          Custom AI &amp; Automation for Your Business—or Your Daily Life.
         </h1>
         <p class="mt-6 max-w-xl text-lg text-ink">
-          We start with advice: what to automate, which tools fit, and where Claude and Grok belong in your work or your life. When the work calls for it, we design and build the software.
+          From automating client intake and back-office workflows for Southern Utah businesses to setting up personal Claude and Grok assistants nationwide. Backed by 37 years of custom software engineering—not off-the-shelf templates.
         </p>
         <p class="mt-4 max-w-xl text-muted">
           The same engineering standard applies to a business and to a personal life. This is custom work, not a packaged automation install.
         </p>
-        <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-          <a class="btn btn-primary" href={mailto}>Request a Consultation</a>
-          <a class="btn btn-secondary" href="#applications">For businesses and individuals</a>
+        <div class="mt-8">
+          <a class="btn btn-cobalt" href={mailto}>Book a Free 30-Minute Consultation</a>
+          <p class="mt-3 text-sm text-ink">Advisory from $175/hr • No obligation</p>
         </div>
-        <p class="mt-6 text-sm text-muted">
-          Advisory from {money(hourlyRate)} an hour. Fees are confirmed before paid work.
-        </p>
-        <ContactLinks />
+        <div class="hero-contact">
+          <ContactLinks />
+        </div>
       </div>
       <FlowDemo
         caption="Illustrative example. A note is read, summarized, placed on a calendar, and turned into a task."
@@ -47,7 +42,7 @@ const money = (n: number) =>
   <section class="trust" aria-label="Experience">
     <div class="wrap trust-row">
       <p><strong>37 years</strong> of software development experience</p>
-      <p>Custom systems we design, build, and can stand behind after the engagement.</p>
+      <p>Custom systems I design, build, and can stand behind after the engagement.</p>
       <p>Claude and Grok, implemented for a business or for one person.</p>
     </div>
   </section>
@@ -58,20 +53,20 @@ const money = (n: number) =>
         <hr class="rule" />
         <h2 class="m-0 text-4xl md:text-5xl">The Same Expertise. Two Different Applications.</h2>
         <p class="mt-4 text-lg text-muted">
-          Whether we're helping a business improve operations or helping an individual make everyday life easier, the approach is the same: understand the challenge, identify the right solution, and deliver practical results.
+          Whether I'm helping a business improve operations or an individual make everyday life easier, the approach is the same: understand the challenge, identify the right solution, and deliver practical results.
         </p>
       </div>
       <div class="who">
         <article>
           <h3 class="audience">For Businesses</h3>
           <p class="mt-4 text-muted">
-            You need experienced technology guidance to make informed decisions about software, AI, automation, and operational improvements. Whether you're evaluating an investment, modernizing systems, or looking to reduce costs, we help you identify opportunities, assess the options, and build a practical path forward.
+            You need experienced technology guidance to make informed decisions about software, AI, automation, and operational improvements. Whether you're evaluating an investment, modernizing systems, or looking to reduce costs, I help you identify opportunities, assess the options, and build a practical path forward.
           </p>
         </article>
         <article>
           <h3 class="audience">For Individuals</h3>
           <p class="mt-4 text-muted">
-            You want to spend less time managing everyday tasks and more time doing what matters. We bring the same professional expertise to your personal productivity, helping simplify email, calendars, bills, errands, research, and the technology you use every day.
+            You want to spend less time managing everyday tasks and more time doing what matters. I bring the same professional expertise to your personal productivity, helping simplify email, calendars, bills, errands, research, and the technology you use every day.
           </p>
           <p class="mt-4 text-muted">
             A session can cover an inbox and calendar, writing, research, personal projects, learning to use Claude and Grok well, and setting up a personal Grok Bot.
@@ -91,13 +86,13 @@ const money = (n: number) =>
         <article>
           <h3 class="audience">St. George, Cedar City, and Southern Utah</h3>
           <p class="mt-4 text-muted">
-            Kewl AI is an AI consultant for small businesses here, including healthcare practices, contractors, restaurants, and hotels. We help with automation and the decisions around it, on site or nearby.
+            Kewl AI is an AI consultant for small businesses here, including healthcare practices, contractors, restaurants, and hotels. I help with automation and the decisions around it, on site or nearby.
           </p>
         </article>
         <article>
           <h3 class="audience">Remote, across the United States</h3>
           <p class="mt-4 text-muted">
-            We take remote clients nationwide for Claude, including Claude Code, and Grok implementation and setup. The work is US-based.
+            I take remote clients nationwide for Claude, including Claude Code, and Grok implementation and setup. The work is US-based.
           </p>
         </article>
       </div>
