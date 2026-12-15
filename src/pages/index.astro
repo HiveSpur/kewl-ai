@@ -1,4 +1,6 @@
 ---
+import { Picture } from "astro:assets";
+import portrait from "../assets/glenna-kamholz.webp";
 import Base from "../layouts/Base.astro";
 import FlowDemo from "../components/FlowDemo.astro";
 import ClosingCta from "../components/ClosingCta.astro";
@@ -41,6 +43,24 @@ import { description, mailto, teasers, title } from "../data/site";
 
   <section class="trust" aria-label="Experience">
     <div class="wrap trust-row">
+      <div class="founder">
+        <Picture
+          src={portrait}
+          alt="Glenna Kamholz, founder of Kewl AI"
+          width={88}
+          height={88}
+          layout="fixed"
+          fit="cover"
+          position="center"
+          formats={["avif", "webp"]}
+          fallbackFormat="webp"
+          sizes="88px"
+          loading="lazy"
+          decoding="async"
+          class="founder-photo"
+        />
+        <p class="founder-name">Glenna Kamholz, founder</p>
+      </div>
       <p><strong>37 years</strong> of software development experience</p>
       <p>Custom systems I design, build, and can stand behind after the engagement.</p>
       <p>Claude and Grok, implemented for a business or for one person.</p>

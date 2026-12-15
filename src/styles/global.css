@@ -1017,12 +1017,75 @@ footer nav a {
   line-height: 1.15;
 }
 
+.founder {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
+.founder picture {
+  display: block;
+  flex: none;
+  line-height: 0;
+}
+
+.founder-photo {
+  width: 5.5rem;
+  height: 5.5rem;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--c-accent) 45%, transparent);
+}
+
+.founder-name {
+  margin: 0;
+  min-width: 0;
+  color: var(--c-ink);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.35;
+}
+
 @media (min-width: 800px) {
   .trust-row {
-    grid-template-columns: 1.1fr 1.3fr 1.2fr;
+    grid-template-columns: auto 1.05fr 1.25fr 1.15fr;
     gap: 2rem;
     align-items: center;
     padding-block: 1.5rem;
+  }
+}
+
+.about-lead {
+  display: grid;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.portrait-frame {
+  width: min(100%, 20rem);
+  padding: 0.3rem;
+  border-radius: 1.35rem;
+  background: color-mix(in srgb, var(--c-accent) 16%, var(--c-bg));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--c-accent) 42%, transparent);
+}
+
+.portrait-frame picture {
+  display: block;
+  line-height: 0;
+}
+
+.portrait-frame img {
+  width: 100%;
+  height: auto;
+  border-radius: 1.05rem;
+}
+
+@media (min-width: 800px) {
+  .about-lead {
+    grid-template-columns: 20rem minmax(0, 1fr);
+    gap: 2.75rem;
+    align-items: center;
   }
 }
 

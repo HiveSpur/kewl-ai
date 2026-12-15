@@ -53,8 +53,8 @@ export function businessNode(site: URL, description: string, full: boolean) {
   return node;
 }
 
-export function organizationNode(site: URL) {
-  return {
+export function organizationNode(site: URL, founderImage?: string) {
+  const node: Record<string, unknown> = {
     "@type": "Organization",
     "@id": new URL("/#organization", site).href,
     name: "Kewl AI",
@@ -64,6 +64,14 @@ export function organizationNode(site: URL) {
     telephone: schemaTelephone,
     address,
   };
+  if (founderImage) {
+    node.founder = {
+      "@type": "Person",
+      name: "Glenna Kamholz",
+      image: founderImage,
+    };
+  }
+  return node;
 }
 
 export function websiteNode(site: URL) {
