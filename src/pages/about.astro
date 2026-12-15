@@ -1,4 +1,6 @@
 ---
+import { Picture } from "astro:assets";
+import portrait from "../assets/glenna-kamholz.webp";
 import Base from "../layouts/Base.astro";
 import ClosingCta from "../components/ClosingCta.astro";
 import JumpList from "../components/JumpList.astro";
@@ -39,17 +41,33 @@ const steps = [
   crumb="About"
 >
   <section id="experience" class="page-intro anchor">
-    <div class="wrap">
-      <hr class="rule" />
-      <p class="eyebrow">Kewl AI</p>
-      <h1 class="m-0 max-w-[16ch] text-4xl md:text-6xl">Built on Experience. Focused on Results.</h1>
-      <p class="mt-5 max-w-2xl text-lg text-muted">
-        With 37 years of software development experience, I know how to turn complex technical challenges into working solutions. I build custom applications, connect disconnected systems, modernize existing technology, and bring AI into workflows where it makes a meaningful difference.
-      </p>
-      <p class="mt-4 max-w-2xl text-muted">
-        I believe clients should own what they pay for. The software, source code, and deliverables are yours, giving you the freedom to maintain, extend, and build on your investment long after the engagement ends.
-      </p>
-      <!-- TODO: Glenna to supply 2–3 real case studies. Do not invent clients, results, or quotes. -->
+    <div class="wrap about-lead">
+      <div class="portrait-frame">
+        <Picture
+          src={portrait}
+          alt="Glenna Kamholz, founder of Kewl AI"
+          width={320}
+          height={375}
+          layout="constrained"
+          formats={["avif", "webp"]}
+          fallbackFormat="webp"
+          sizes="(min-width: 800px) 320px, min(320px, calc(100vw - 2.5rem))"
+          loading="eager"
+          decoding="async"
+        />
+      </div>
+      <div class="min-w-0">
+        <hr class="rule" />
+        <p class="eyebrow">Kewl AI</p>
+        <h1 class="m-0 max-w-[16ch] text-4xl md:text-6xl">Built on Experience. Focused on Results.</h1>
+        <p class="mt-5 max-w-2xl text-lg text-muted">
+          With 37 years of software development experience, I know how to turn complex technical challenges into working solutions. I build custom applications, connect disconnected systems, modernize existing technology, and bring AI into workflows where it makes a meaningful difference.
+        </p>
+        <p class="mt-4 max-w-2xl text-muted">
+          I believe clients should own what they pay for. The software, source code, and deliverables are yours, giving you the freedom to maintain, extend, and build on your investment long after the engagement ends.
+        </p>
+        <!-- TODO: Glenna to supply 2–3 real case studies. Do not invent clients, results, or quotes. -->
+      </div>
     </div>
   </section>
 
