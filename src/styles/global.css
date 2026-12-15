@@ -24,6 +24,9 @@
   --tile-bg: #0a1020;
   --tile-glyph: #f5f7fa;
   --tile-arm: #7c9bff;
+  --c-btn-cobalt: #2b4fd8;
+  --c-btn-cobalt-ink: #f5f7fa;
+  --c-btn-cobalt-hover: #2346c4;
 }
 
 :root[data-theme="dark"] {
@@ -49,6 +52,9 @@
   --tile-bg: #f5f7fa;
   --tile-glyph: #0a1020;
   --tile-arm: #2b4fd8;
+  --c-btn-cobalt: #7c9bff;
+  --c-btn-cobalt-ink: #0a1020;
+  --c-btn-cobalt-hover: #6d8cf5;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -75,6 +81,9 @@
     --tile-bg: #f5f7fa;
     --tile-glyph: #0a1020;
     --tile-arm: #2b4fd8;
+    --c-btn-cobalt: #7c9bff;
+    --c-btn-cobalt-ink: #0a1020;
+    --c-btn-cobalt-hover: #6d8cf5;
   }
 }
 
@@ -277,6 +286,31 @@ a[href^="mailto"]:not(.btn) {
 
 .btn-primary:hover {
   background: color-mix(in srgb, var(--c-ink) 86%, var(--c-accent));
+}
+
+.btn-cobalt {
+  width: 100%;
+  max-width: 28rem;
+  min-height: 52px;
+  padding-inline: 1.35rem;
+  background: var(--c-btn-cobalt);
+  color: var(--c-btn-cobalt-ink);
+  font-size: 1.05rem;
+}
+
+.btn-cobalt:hover {
+  background: var(--c-btn-cobalt-hover);
+  color: var(--c-btn-cobalt-ink);
+}
+
+.hero-contact .contact-line {
+  margin-top: 0.35rem;
+}
+
+.hero-contact .contact-line a {
+  color: var(--c-muted);
+  font-weight: 500;
+  font-size: 0.95rem;
 }
 
 .btn-secondary {
