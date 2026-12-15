@@ -26,4 +26,4 @@ The canonical host is `https://kewl-ai.com`, read from `SITE_URL` in `astro.conf
 SITE_URL=https://kewl-ai.com npm run build
 ```
 
-Pushing `main` runs `.github/workflows/deploy.yml`, which publishes `dist/` to the orphan branch `deploy`. Porkbun Static Hosting should serve that branch from the repository root.
+Netlify builds from `netlify.toml` with `SITE_URL=https://kewl-ai.com` and publishes `dist/`. Pushing `main` also runs `.github/workflows/deploy.yml`, which publishes `dist/` to the orphan branch `deploy`.
