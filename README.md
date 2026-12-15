@@ -20,8 +20,10 @@ npm run preview
 
 The static site is written to `dist/`.
 
-Set `SITE_URL` when building for a real host so the canonical URL, Open Graph tags, and sitemap point at that host:
+The canonical host is `https://kewl-ai.com`, read from `SITE_URL` in `astro.config.mjs`. Production builds set that same value:
 
 ```bash
-SITE_URL=https://example.com npm run build
+SITE_URL=https://kewl-ai.com npm run build
 ```
+
+Pushing `main` runs `.github/workflows/deploy.yml`, which publishes `dist/` to the orphan branch `deploy`. Porkbun Static Hosting should serve that branch from the repository root.
