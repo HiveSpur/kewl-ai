@@ -1210,13 +1210,51 @@ footer nav a {
   scroll-margin-top: 9.5rem;
 }
 
+.crumbs-bar {
+  padding-top: 1.35rem;
+}
+
+.crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.55rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.92rem;
+}
+
+.crumbs a {
+  color: var(--c-muted);
+  text-decoration: none;
+}
+
+.crumbs a:hover {
+  color: var(--c-accent);
+}
+
+.crumbs li[aria-current="page"] {
+  color: var(--c-ink);
+}
+
+.crumbs li:not(:last-child)::after {
+  content: "/";
+  margin-left: 0.55rem;
+  color: var(--c-muted);
+}
+
+.footer-address {
+  font-style: normal;
+}
+
 .page-intro {
-  padding-block: 4.5rem 2.5rem;
+  padding-block: 2.5rem 2.5rem;
 }
 
 @media (min-width: 800px) {
   .page-intro {
-    padding-block: 6rem 3rem;
+    padding-block: 3.25rem 3rem;
   }
 }
 

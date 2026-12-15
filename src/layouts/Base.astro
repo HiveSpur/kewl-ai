@@ -3,24 +3,45 @@ import "../styles/global.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import { description as defaultDescription, title as defaultTitle } from "../data/site";
+import { breadcrumbNode, businessNode, organizationNode, websiteNode } from "../data/schema";
 
 interface Props {
   title?: string;
   description?: string;
   noindex?: boolean;
-  jsonLd?: Record<string, unknown>;
+  crumb?: string;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
 const {
   title = defaultTitle,
   description = defaultDescription,
   noindex = false,
+  crumb,
   jsonLd,
 } = Astro.props;
 
-const canonical = new URL(Astro.url.pathname, Astro.site);
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const canonical = new URL(path === "/" ? "/" : `${path}/`, Astro.site);
 const ogImage = new URL("/og.png", Astro.site);
-const ogAlt = "Kewl AI. Custom software and AI for businesses and individuals.";
+const ogAlt = "Kewl AI. AI consultant and custom software for St. George and Southern Utah.";
+
+const nodes: Record<string, unknown>[] = [];
+if (!noindex && Astro.site) {
+  nodes.push(
+    businessNode(
+      Astro.site,
+      "Smarter solutions for businesses and individuals, built around the things that matter most.",
+      true,
+    ),
+  );
+  if (path === "/") {
+    nodes.push(organizationNode(Astro.site), websiteNode(Astro.site));
+  }
+  if (crumb) nodes.push(breadcrumbNode(Astro.site, crumb, path));
+  if (jsonLd) nodes.push(...(Array.isArray(jsonLd) ? jsonLd : [jsonLd]));
+}
+const graph = nodes.length ? { "@context": "https://schema.org", "@graph": nodes } : null;
 ---
 
 <!doctype html>
@@ -72,12 +93,26 @@ const ogAlt = "Kewl AI. Custom software and AI for businesses and individuals.";
     <link rel="preload" href="/fonts/newsreader-500.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/instrument-400.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/instrument-600.woff2" as="font" type="font/woff2" crossorigin />
-    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    {graph && <script type="application/ld+json" set:html={JSON.stringify(graph)} />}
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <Header />
     <main id="main" tabindex="-1">
+      {
+        crumb && (
+          <div class="wrap crumbs-bar">
+            <nav class="crumbs" aria-label="Breadcrumb">
+              <ol>
+                <li>
+                  <a href="/">Home</a>
+                </li>
+                <li aria-current="page">{crumb}</li>
+              </ol>
+            </nav>
+          </div>
+        )
+      }
       <slot />
     </main>
     <Footer />

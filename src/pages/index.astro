@@ -3,26 +3,13 @@ import Base from "../layouts/Base.astro";
 import FlowDemo from "../components/FlowDemo.astro";
 import ClosingCta from "../components/ClosingCta.astro";
 import ContactLinks from "../components/ContactLinks.astro";
-import { description, email, hourlyRate, mailto, phoneDisplay, teasers, title } from "../data/site";
+import { description, hourlyRate, mailto, teasers, title } from "../data/site";
 
 const money = (n: number) =>
   new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(n);
-
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  name: "Kewl AI",
-  url: Astro.site?.href,
-  email,
-  telephone: phoneDisplay,
-  description,
-  priceRange: `From ${money(hourlyRate)} per hour`,
-  currenciesAccepted: "USD",
-  areaServed: ["Southern Utah", "United States"],
-};
 ---
 
-<Base title={title} description={description} jsonLd={jsonLd}>
+<Base title={title} description={description}>
   <section class="hero">
     <div class="wrap hero-grid">
       <div>

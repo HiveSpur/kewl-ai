@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import ClosingCta from "../components/ClosingCta.astro";
+import { offerNodes } from "../data/schema";
 
 const fees = [
   {
@@ -35,8 +36,10 @@ const fees = [
 ---
 
 <Base
-  title="Pricing — Kewl AI"
-  description="Complimentary 30-minute consultation, advisory at $175 per hour, a 90-minute coaching session at $199, and a four-hour initial engagement at $700."
+  title="AI Consulting Pricing | St. George & Utah | Kewl AI"
+  description="Pricing in US dollars: free 30-minute consultation, advisory at $175 an hour, AI coaching at $199, and a 4-hour engagement at $700."
+  crumb="Pricing"
+  jsonLd={Astro.site ? offerNodes(Astro.site, fees) : undefined}
 >
   <section class="page-intro">
     <div class="wrap">

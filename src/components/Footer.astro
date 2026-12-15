@@ -20,7 +20,11 @@ const path = Astro.url.pathname.replace(/\/$/, "") || "/";
       </p>
     </div>
     <div class="flex flex-col">
-      <ContactLinks />
+      <address class="footer-address">
+        <span class="block font-medium text-ink">Kewl AI</span>
+        <span class="block text-muted">Hurricane, Utah</span>
+        <ContactLinks />
+      </address>
       <nav class="mt-2 flex flex-wrap gap-x-5" aria-label="Footer">
         {
           nav.map((item) => (

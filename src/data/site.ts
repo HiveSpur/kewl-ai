@@ -10,10 +10,10 @@ export const phoneDisplay = "(435) 256-2021";
 export const phoneTel = "+14352562021";
 export const phoneHref = `tel:${phoneTel}`;
 
-export const title = "Kewl AI — Custom software and AI";
+export const title = "AI Consultant | St. George & Southern Utah | Kewl AI";
 
 export const description =
-  "Kewl AI builds custom software and AI systems for businesses and individuals. 37 years of engineering. Request a consultation.";
+  "AI consultant and custom software for St. George, Southern Utah, and the United States. 37 years of engineering for businesses and individuals.";
 
 export const hourlyRate = 175;
 export const blockHours = 4;
@@ -34,31 +34,31 @@ export const teasers = [
   {
     href: "/services",
     label: "Services",
-    line: "Custom software and AI solutions built around real-world results.",
+    line: "AI automation and custom software for Utah businesses.",
   },
   {
     href: "/individuals",
     label: "Individuals",
-    line: "One-on-one personal AI coaching for everyday life.",
+    line: "One-on-one AI coaching in St. George and Southern Utah.",
   },
   {
     href: "/claude-grok",
     label: "Claude & Grok",
-    line: "Claude, including Claude Code, and Grok, including Grok Bot setup.",
+    line: "Claude and Grok consulting, including Grok Bot setup, remote nationwide.",
   },
   {
     href: "/pricing",
     label: "Pricing",
-    line: "Costs agreed upon before any paid work begins.",
+    line: "Free consultation, $175 an hour, $199 coaching, and a $700 first block.",
   },
   {
     href: "/about",
     label: "About",
-    line: "37 years of software development, and a four-stage engagement.",
+    line: "37 years of software development, based in Hurricane, Utah.",
   },
   {
     href: "/faq",
     label: "FAQ",
-    line: "Cost, information handling, platforms, and where we work.",
+    line: "Cost, data, Claude and Grok, and local or nationwide work.",
   },
 ] as const;

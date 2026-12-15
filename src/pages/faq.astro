@@ -2,6 +2,7 @@
 import Base from "../layouts/Base.astro";
 import ClosingCta from "../components/ClosingCta.astro";
 import ContactLinks from "../components/ContactLinks.astro";
+import { faqNode } from "../data/schema";
 
 const faqs = [
   {
@@ -44,8 +45,10 @@ const faqs = [
 ---
 
 <Base
-  title="FAQ — Kewl AI"
-  description="Answers on cost, how client information is handled, technical background, platforms, and where Kewl AI works."
+  title="AI Consulting FAQ | St. George & Southern Utah"
+  description="Questions on AI consulting cost, data handling, Claude and Grok, and service in St. George, Southern Utah, and the United States."
+  crumb="FAQ"
+  jsonLd={faqNode(faqs)}
 >
   <section class="page-intro">
     <div class="wrap">
