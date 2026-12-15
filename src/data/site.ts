@@ -13,7 +13,7 @@ export const phoneHref = `tel:${phoneTel}`;
 export const title = "AI Consultant | St. George & Southern Utah | Kewl AI";
 
 export const description =
-  "AI consultant and custom software for St. George, Southern Utah, and the United States. 37 years of engineering for businesses and individuals.";
+  "AI consulting for St. George, Cedar City, and Southern Utah. Advice first, then we design and build. 37 years. From $175 an hour.";
 
 export const hourlyRate = 175;
 export const blockHours = 4;
@@ -34,12 +34,12 @@ export const teasers = [
   {
     href: "/services",
     label: "Services",
-    line: "AI automation and custom software for Utah businesses.",
+    line: "Automation consulting for small businesses in St. George, Cedar City, and Southern Utah.",
   },
   {
     href: "/individuals",
     label: "Individuals",
-    line: "One-on-one AI coaching in St. George and Southern Utah.",
+    line: "Inbox, calendar, writing, research, Claude, Grok, and a personal Grok Bot.",
   },
   {
     href: "/claude-grok",

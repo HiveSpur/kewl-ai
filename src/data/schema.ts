@@ -16,6 +16,7 @@ const address = {
 
 const areaServed = [
   { "@type": "City", name: "St. George" },
+  { "@type": "City", name: "Cedar City" },
   { "@type": "AdministrativeArea", name: "Washington County" },
   { "@type": "AdministrativeArea", name: "Southern Utah" },
   { "@type": "State", name: "Utah" },
