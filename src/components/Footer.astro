@@ -1,9 +1,9 @@
 ---
 import Mark from "./Mark.astro";
 import ContactLinks from "./ContactLinks.astro";
-import { nav } from "../data/site";
+import { nav, samePage } from "../data/site";
 
-const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const path = Astro.url.pathname;
 ---
 
 <footer class="border-t border-line">
@@ -31,7 +31,7 @@ const path = Astro.url.pathname.replace(/\/$/, "") || "/";
             <a
               class="text-muted no-underline hover:text-accent"
               href={item.href}
-              aria-current={path === item.href ? "page" : undefined}
+              aria-current={samePage(path, item.href) ? "page" : undefined}
             >
               {item.label}
             </a>

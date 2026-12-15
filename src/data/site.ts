@@ -22,42 +22,48 @@ export const sessionMinutes = 90;
 export const sessionPrice = 199;
 
 export const nav = [
-  { href: "/services", label: "Services" },
-  { href: "/individuals", label: "Individuals" },
-  { href: "/claude-grok", label: "Claude & Grok" },
-  { href: "/pricing", label: "Pricing" },
-  { href: "/about", label: "About" },
-  { href: "/faq", label: "FAQ" },
+  { href: "/services/", label: "Services" },
+  { href: "/individuals/", label: "Individuals" },
+  { href: "/claude-grok/", label: "Claude & Grok" },
+  { href: "/pricing/", label: "Pricing" },
+  { href: "/about/", label: "About" },
+  { href: "/faq/", label: "FAQ" },
 ] as const;
+
+export function samePage(pathname: string, href: string) {
+  const current = pathname.replace(/\/$/, "") || "/";
+  const target = href.split("#")[0].replace(/\/$/, "") || "/";
+  return current === target;
+}
 
 export const teasers = [
   {
-    href: "/services",
+    href: "/services/",
     label: "Services",
     line: "Automation consulting for small businesses in St. George, Cedar City, and Southern Utah.",
   },
   {
-    href: "/individuals",
+    href: "/individuals/",
     label: "Individuals",
     line: "Inbox, calendar, writing, research, Claude, Grok, and a personal Grok Bot.",
   },
   {
-    href: "/claude-grok",
+    href: "/claude-grok/",
     label: "Claude & Grok",
     line: "Claude and Grok consulting, including Grok Bot setup, remote nationwide.",
   },
   {
-    href: "/pricing",
+    href: "/pricing/",
     label: "Pricing",
     line: "Free consultation, $175 an hour, $199 coaching, and a $700 first block.",
   },
   {
-    href: "/about",
+    href: "/about/",
     label: "About",
     line: "37 years of software development, based in Hurricane, Utah.",
   },
   {
-    href: "/faq",
+    href: "/faq/",
     label: "FAQ",
     line: "Cost, data, Claude and Grok, and local or nationwide work.",
   },
