@@ -1,8 +1,8 @@
 ---
 import Mark from "./Mark.astro";
-import { mailto, nav } from "../data/site";
+import { mailto, nav, samePage } from "../data/site";
 
-const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const path = Astro.url.pathname;
 ---
 
 <header class="site-header" id="top">
@@ -15,7 +15,7 @@ const path = Astro.url.pathname.replace(/\/$/, "") || "/";
     <nav class="desktop-nav" aria-label="Primary">
       {
         nav.map((item) => (
-          <a href={item.href} aria-current={path === item.href ? "page" : undefined}>
+          <a href={item.href} aria-current={samePage(path, item.href) ? "page" : undefined}>
             {item.label}
           </a>
         ))
@@ -43,7 +43,7 @@ const path = Astro.url.pathname.replace(/\/$/, "") || "/";
   <nav id="site-menu" class="nav-panel" data-menu-panel aria-label="Menu" hidden>
     {
       nav.map((item) => (
-        <a href={item.href} aria-current={path === item.href ? "page" : undefined}>
+        <a href={item.href} aria-current={samePage(path, item.href) ? "page" : undefined}>
           {item.label}
         </a>
       ))
