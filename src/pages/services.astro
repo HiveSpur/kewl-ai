@@ -1,0 +1,115 @@
+---
+import Base from "../layouts/Base.astro";
+import ClosingCta from "../components/ClosingCta.astro";
+import JumpList from "../components/JumpList.astro";
+
+const groups = [
+  {
+    id: "revenue",
+    title: "Revenue and Customer Experience",
+    intro:
+      "Turn more opportunities into customers while delivering a better customer experience with less manual effort.",
+    services: [
+      {
+        title: "Lead Qualification and Rapid Response",
+        body: "Capture, enrich, and qualify incoming leads automatically. Respond with personalized follow-ups within seconds, ensuring potential customers receive attention while interest is high.",
+      },
+      {
+        title: "Intelligent Customer Support",
+        body: "Provide 24/7 support across web chat, SMS, and email using your business knowledge and resources. Resolve routine questions automatically and route complex issues to the right people with the context they need.",
+      },
+      {
+        title: "Personalized Sales and Marketing",
+        body: "Create targeted outreach based on prospect research, customer interests, and engagement. Deliver more relevant emails, advertising, and follow-ups that build relationships and improve conversion rates.",
+      },
+    ],
+  },
+  {
+    id: "operations",
+    title: "Operations and Business Efficiency",
+    intro:
+      "Eliminate repetitive administrative work, streamline processes, and give your team more time to focus on higher-value activities.",
+    services: [
+      {
+        title: "Intelligent Document Processing",
+        body: "Extract, validate, and organize information from invoices, purchase orders, receipts, and contracts. Integrate directly with your ERP, CRM, and accounting systems to reduce manual data entry and improve accuracy.",
+      },
+      {
+        title: "Search and Answers Across Your Business",
+        body: "Make your business knowledge accessible through natural-language search. Employees can find reliable, source-referenced answers across platforms like Notion, Google Drive, Slack, and SharePoint, with access controlled by existing permissions.",
+      },
+      {
+        title: "Automated Client Onboarding",
+        body: "Connect the steps between a signed agreement and a successful kickoff. Automatically create workspaces, distribute welcome materials, collect client information, and schedule initial meetings so new engagements get off to a smooth start.",
+      },
+      {
+        title: "Meeting Intelligence and CRM Automation",
+        body: "Turn conversations into actionable business information. Capture meeting notes, identify action items, prepare follow-ups, and update CRM records so your pipeline stays current without hours of administrative work.",
+      },
+    ],
+  },
+  {
+    id: "strategy",
+    title: "Strategy, Integration, and Governance",
+    intro:
+      "Identify the right opportunities, connect the technology, and build solutions that are secure, scalable, and aligned with your business goals.",
+    services: [
+      {
+        title: "Technology Assessment and ROI Roadmap",
+        body: "Evaluate existing workflows, identify operational bottlenecks, and uncover opportunities for automation and modernization. Prioritize initiatives based on business impact, implementation effort, and measurable return on investment.",
+      },
+      {
+        title: "Custom Software and Systems Integration",
+        body: "Connect the applications and systems your business depends on. Whether through established platforms like n8n and Make or custom APIs and services, we build solutions that bring your technology together and make your existing investments work harder.",
+      },
+      {
+        title: "AI Governance and Responsible Implementation",
+        body: "Build AI solutions with security, privacy, and accountability in mind. Implement appropriate access controls, sensitive-data protection, auditability, and human oversight to ensure technology is deployed responsibly and business risks are managed.",
+      },
+    ],
+  },
+];
+---
+
+<Base
+  title="AI Automation & Custom Software in Utah | Kewl AI"
+  description="AI automation and custom software for Utah businesses. Revenue, operations, integration, and governance, based in Southern Utah."
+  crumb="Services"
+>
+  <section class="page-intro">
+    <div class="wrap">
+      <hr class="rule" />
+      <h1 class="m-0 max-w-[12ch] text-4xl md:text-6xl">Services</h1>
+      <p class="mt-5 max-w-2xl text-lg text-muted">
+        Custom software and AI solutions built around real-world results. We help businesses and individuals eliminate inefficiencies, reduce overhead, reclaim valuable time, and unlock new opportunities for growth.
+      </p>
+    </div>
+  </section>
+
+  <div class="jump-wrap">
+    <div class="wrap">
+      <JumpList items={groups.map((group) => ({ href: `#${group.id}`, label: group.title }))} />
+    </div>
+  </div>
+
+  {
+    groups.map((group) => (
+      <section id={group.id} class="section anchor">
+        <div class="wrap">
+          <h2 class="m-0 text-3xl md:text-4xl">{group.title}</h2>
+          <p class="mt-4 max-w-2xl text-lg text-muted">{group.intro}</p>
+          <div class="service-grid">
+            {group.services.map((service) => (
+              <article>
+                <h3>{service.title}</h3>
+                <p>{service.body}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    ))
+  }
+
+  <ClosingCta />
+</Base>

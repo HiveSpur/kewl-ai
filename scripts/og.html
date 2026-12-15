@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @font-face {
+        font-family: Newsreader;
+        font-weight: 500;
+        src: url("../public/fonts/newsreader-500.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "Instrument Sans";
+        font-weight: 500;
+        src: url("../public/fonts/instrument-500.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "Instrument Sans";
+        font-weight: 600;
+        src: url("../public/fonts/instrument-600.woff2") format("woff2");
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        background: #f5f7fa;
+        color: #0a1020;
+      }
+      body {
+        display: flex;
+        font-family: "Instrument Sans", sans-serif;
+      }
+      .main {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        padding: 64px 72px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-size: 28px;
+        font-weight: 500;
+        letter-spacing: -0.03em;
+      }
+      .brand span {
+        color: #2b4fd8;
+      }
+      h1 {
+        margin: 48px 0 0;
+        max-width: 760px;
+        font-family: Newsreader, serif;
+        font-size: 68px;
+        font-weight: 500;
+        line-height: 1.02;
+        letter-spacing: -0.025em;
+      }
+      .rule {
+        width: 56px;
+        height: 1px;
+        margin-top: auto;
+        background: #2b4fd8;
+      }
+      .foot {
+        margin-top: 22px;
+        font-size: 18px;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: #2b4fd8;
+      }
+      aside {
+        width: 300px;
+        background: #0a1020;
+        color: #f5f7fa;
+        padding: 64px 40px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        gap: 18px;
+      }
+      aside p {
+        margin: 0;
+        font-family: Newsreader, serif;
+        font-size: 34px;
+        line-height: 1.15;
+      }
+      aside ol {
+        margin: 8px 0 0;
+        padding: 0;
+        list-style: none;
+        color: #c5d0e0;
+        font-size: 18px;
+      }
+      aside li {
+        padding: 8px 0;
+        border-top: 1px solid #2c3340;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="main">
+      <div class="brand">
+        <svg width="44" height="44" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="4" fill="#0A1020"></rect>
+          <path d="M9.4 7.4v17.2" fill="none" stroke="#F5F7FA" stroke-width="3.5" stroke-linecap="square"></path>
+          <path d="M11.2 15.3 22.6 7.6" fill="none" stroke="#F5F7FA" stroke-width="3.5" stroke-linecap="square"></path>
+          <path d="M11.2 16.7 23 24.8" fill="none" stroke="#7C9BFF" stroke-width="3.5" stroke-linecap="square"></path>
+        </svg>
+        Kewl <span>AI</span>
+      </div>
+      <h1>Where AI belongs in your work and in your life.</h1>
+      <div class="rule"></div>
+      <div class="foot">Custom software and AI</div>
+    </div>
+    <aside>
+      <p>For businesses and individuals.</p>
+      <ol>
+        <li>Custom software</li>
+        <li>Claude and Grok</li>
+        <li>Southern Utah</li>
+        <li>Nationwide</li>
+      </ol>
+    </aside>
+  </body>
+</html>

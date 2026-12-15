@@ -1,0 +1,103 @@
+---
+import Base from "../layouts/Base.astro";
+import ClosingCta from "../components/ClosingCta.astro";
+import JumpList from "../components/JumpList.astro";
+
+const jumps = [
+  { href: "#experience", label: "Built on Experience. Focused on Results." },
+  { href: "#engagement", label: "How an Engagement Works" },
+  { href: "#where", label: "Where We Work" },
+];
+
+const steps = [
+  {
+    n: "01",
+    title: "Discover",
+    body: "Start with a complimentary 30-minute consultation to understand your goals, challenges, and opportunities. We then take a closer look at your workflows, existing technology, and specific needs to identify where improvements will have the greatest impact.",
+  },
+  {
+    n: "02",
+    title: "Design",
+    body: "Receive a clear, actionable recommendation tailored to your needs. We define the proposed solution, implementation approach, expected outcomes, costs, and what should remain unchanged. You'll know exactly what we're proposing before development begins.",
+  },
+  {
+    n: "03",
+    title: "Deploy",
+    body: "We build, configure, and implement the solution, integrating it with the tools and systems you already use. Whether we're working alongside your team or directly with you, every solution is documented and designed for long-term usability and maintainability.",
+  },
+  {
+    n: "04",
+    title: "Enable",
+    body: "We provide practical training, documentation, and ongoing support during the transition. You'll understand how to use, manage, and build on your new solution with confidence, without needing an advisor by your side.",
+  },
+];
+---
+
+<Base
+  title="37 Years in Software | Hurricane, Utah | Kewl AI"
+  description="37 years of software development. Kewl AI is based in Hurricane, Utah, and works across Southern Utah and nationwide."
+  crumb="About"
+>
+  <section id="experience" class="page-intro anchor">
+    <div class="wrap">
+      <hr class="rule" />
+      <p class="eyebrow">Kewl AI</p>
+      <h1 class="m-0 max-w-[16ch] text-4xl md:text-6xl">Built on Experience. Focused on Results.</h1>
+      <p class="mt-5 max-w-2xl text-lg text-muted">
+        With 37 years of software development experience, we know how to turn complex technical challenges into working solutions. We build custom applications, connect disconnected systems, modernize existing technology, and bring AI into workflows where it makes a meaningful difference.
+      </p>
+      <p class="mt-4 max-w-2xl text-muted">
+        We believe clients should own what they pay for. The software, source code, and deliverables are yours, giving you the freedom to maintain, extend, and build on your investment long after the engagement ends.
+      </p>
+      <!-- TODO: Glenna to supply 2–3 real case studies. Do not invent clients, results, or quotes. -->
+    </div>
+  </section>
+
+  <div class="jump-wrap">
+    <div class="wrap">
+      <JumpList items={jumps} />
+    </div>
+  </div>
+
+  <section id="engagement" class="section anchor">
+    <div class="wrap">
+      <h2 class="m-0 max-w-[16ch] text-4xl md:text-5xl">How an Engagement Works</h2>
+      <p class="mt-5 max-w-2xl text-lg text-muted">
+        A straightforward four-stage process, whether we're working with a business or an individual. Every stage delivers something tangible, with clear expectations, defined outcomes, and the opportunity to reassess before moving forward.
+      </p>
+      <ol class="steps mt-8">
+        {
+          steps.map((step) => (
+            <li>
+              <span class="step-num">{step.n}</span>
+              <h3 class="m-0 text-2xl">{step.title}</h3>
+              <p class="mt-3 text-muted">{step.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section id="where" class="section anchor">
+    <div class="wrap">
+      <h2 class="m-0 max-w-[14ch] text-4xl md:text-5xl">Where We Work</h2>
+      <div class="who mt-8">
+        <article>
+          <h3 class="audience">Southern Utah and Across Utah</h3>
+          <p class="mt-4 text-muted">
+            Based in Hurricane, Utah, we work directly with businesses throughout Southern Utah and across Utah. We provide hands-on consulting, implementation, and technology support for healthcare providers, construction companies, restaurants, hotels, and other growing businesses. Whether you need someone on-site or a local technology partner, we're ready to help.
+          </p>
+        </article>
+        <article>
+          <h3 class="audience">Nationwide Remote Services</h3>
+          <p class="mt-4 text-muted">
+            Our reach extends beyond Utah. We work with clients throughout the United States, delivering remote AI implementation, custom software development, intelligent agents, and systems integration. Wherever your business is located, you get the same hands-on expertise, personal attention, and focus on practical results.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <ClosingCta />
+</Base>

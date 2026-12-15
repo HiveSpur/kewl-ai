@@ -1,0 +1,75 @@
+---
+import Base from "../layouts/Base.astro";
+import ClosingCta from "../components/ClosingCta.astro";
+
+const areas = [
+  {
+    n: "01",
+    title: "Personal Productivity",
+    body: "Identify the everyday tasks taking up your time and discover practical ways AI can help simplify them. Build routines and assistants that make staying organized easier.",
+  },
+  {
+    n: "02",
+    title: "Email, Calendar, and Everyday Organization",
+    body: "Learn how to manage email, organize your calendar, track bills and reminders, and plan recurring activities with less effort and fewer things slipping through the cracks.",
+  },
+  {
+    n: "03",
+    title: "Research, Learning, and Writing",
+    body: "Use AI to research topics, summarize information, organize ideas, draft correspondence, and tackle writing projects. Spend less time on the busywork while keeping your own judgment and personal touch.",
+  },
+  {
+    n: "04",
+    title: "Personalized Tools and Setup",
+    body: "Choose the AI tools that best fit your needs, interests, and comfort level. We'll configure them together, walk through real-world examples, and make sure you know how to use them independently.",
+  },
+];
+---
+
+<Base
+  title="AI Coaching in St. George & Southern Utah | Kewl AI"
+  description="One-on-one AI coaching in St. George and Southern Utah. A 90-minute session is $199 for professionals and retirees."
+  crumb="Individuals"
+>
+  <section class="page-intro">
+    <div class="wrap">
+      <hr class="rule" />
+      <h1 class="m-0 max-w-[16ch] text-4xl md:text-6xl">AI Services for Individuals</h1>
+    </div>
+  </section>
+
+  <section class="section" style="border-top: 0; padding-top: 0;">
+    <div class="wrap">
+      <article class="session">
+        <div>
+          <h2>One-on-One Personal AI Coaching</h2>
+          <p>
+            Get comfortable with AI and learn how to put it to work in your everyday life. This personalized 90-minute session is designed for professionals and retirees who want practical ways to save time, stay organized, and get more done.
+          </p>
+          <p>
+            We'll explore the tools that make sense for you, set up useful AI assistants for everyday tasks, and show you how to use them confidently on your own.
+          </p>
+          <p>Example outcome: An organized inbox, automated bill reminders, and a personalized weekly plan—all set up and ready to use.</p>
+        </div>
+        <p class="fee-price">
+          $199
+          <span>90 minutes</span>
+        </p>
+      </article>
+
+      <ol class="practice mt-10">
+        {
+          areas.map((area) => (
+            <li>
+              <span class="index-num">{area.n}</span>
+              <h3>{area.title}</h3>
+              <p>{area.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <ClosingCta />
+</Base>

@@ -1,0 +1,101 @@
+---
+import Base from "../layouts/Base.astro";
+import FlowDemo from "../components/FlowDemo.astro";
+import ClosingCta from "../components/ClosingCta.astro";
+import ContactLinks from "../components/ContactLinks.astro";
+import { description, hourlyRate, mailto, teasers, title } from "../data/site";
+
+const money = (n: number) =>
+  new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(n);
+---
+
+<Base title={title} description={description}>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow rise">Custom software and AI</p>
+        <h1 class="rise rise-late m-0 max-w-[14ch] text-[2.7rem] sm:text-6xl lg:text-[4.15rem]">
+          Where AI belongs in your work and in your life.
+        </h1>
+        <p class="mt-6 max-w-xl text-lg text-ink">
+          We design and build the software, then leverage Claude, Grok, and other AI platforms to automate your world, freeing up your time and increasing your productivity.
+        </p>
+        <p class="mt-4 max-w-xl text-muted">
+          The same engineering standard applies to a business and to a personal life. This is custom work, not a packaged automation install.
+        </p>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <a class="btn btn-primary" href={mailto}>Request a Consultation</a>
+          <a class="btn btn-secondary" href="#applications">For businesses and individuals</a>
+        </div>
+        <p class="mt-6 text-sm text-muted">
+          Advisory from {money(hourlyRate)} an hour. Fees are confirmed before paid work.
+        </p>
+        <ContactLinks />
+      </div>
+      <FlowDemo
+        caption="Illustrative example. A note is read, summarized, placed on a calendar, and turned into a task."
+        steps={[
+          { kicker: "Inbox", title: "Thursday meeting", detail: "A note arrives asking to confirm the time." },
+          { kicker: "Summary", title: "One decision", detail: "Confirm the time and send the brief." },
+          { kicker: "Calendar", title: "Thursday morning", detail: "The time is held." },
+          { kicker: "Task", title: "Send the brief", detail: "Prepared before the meeting." },
+        ]}
+      />
+    </div>
+  </section>
+
+  <section class="trust" aria-label="Experience">
+    <div class="wrap trust-row">
+      <p><strong>37 years</strong> of software development experience</p>
+      <p>Custom systems we design, build, and can stand behind after the engagement.</p>
+      <p>Claude and Grok, implemented for a business or for one person.</p>
+    </div>
+  </section>
+
+  <section id="applications" class="section anchor">
+    <div class="wrap">
+        <div class="section-head">
+        <hr class="rule" />
+        <h2 class="m-0 text-4xl md:text-5xl">The Same Expertise. Two Different Applications.</h2>
+        <p class="mt-4 text-lg text-muted">
+          Whether we're helping a business improve operations or helping an individual make everyday life easier, the approach is the same: understand the challenge, identify the right solution, and deliver practical results.
+        </p>
+      </div>
+      <div class="who">
+        <article>
+          <h3 class="audience">For Businesses</h3>
+          <p class="mt-4 text-muted">
+            You need experienced technology guidance to make informed decisions about software, AI, automation, and operational improvements. Whether you're evaluating an investment, modernizing systems, or looking to reduce costs, we help you identify opportunities, assess the options, and build a practical path forward.
+          </p>
+        </article>
+        <article>
+          <h3 class="audience">For Individuals</h3>
+          <p class="mt-4 text-muted">
+            You want to spend less time managing everyday tasks and more time doing what matters. We bring the same professional expertise to your personal productivity, helping simplify email, calendars, bills, errands, research, and the technology you use every day.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="explore-title">
+    <div class="wrap">
+      <div class="section-head">
+        <hr class="rule" />
+        <h2 id="explore-title" class="m-0 text-4xl md:text-5xl">On this site</h2>
+      </div>
+      <div class="teasers grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          teasers.map((item) => (
+            <a href={item.href}>
+              <span class="teaser-label">{item.label}</span>
+              <p>{item.line}</p>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <ClosingCta />
+</Base>
